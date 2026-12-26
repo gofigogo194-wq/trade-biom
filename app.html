@@ -182,7 +182,7 @@ async function go(a){
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();go($('a').value)});
 $('demo').addEventListener('click',()=>{$('a').value=DEMO;go(DEMO)});
-$('bot').addEventListener('click',()=>{const u='https://t.me/TRADE_BIOMBOT?start=app_'+cur;if(inTg)tg.openTelegramLink(u);else location.href=u});
+$('bot').addEventListener('click',()=>{const u='https://t.me/TRADE_BIOMBOT?start=app_'+cur;if(inTg){tg.openTelegramLink(u);setTimeout(()=>tg.close(),300)}else location.href=u});
 const q=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||new URLSearchParams(location.search).get('t')||'';
 if(isEvm(q)||isSol(q)){$('a').value=q;go(q)}
 }
