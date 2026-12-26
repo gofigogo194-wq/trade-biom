@@ -76,6 +76,7 @@ nav button:focus-visible{outline-offset:-4px}
 li span{max-width:58vw}
 .steps{margin:0}.steps li{grid-template-columns:16px 1fr}.steps li i{transition:background .2s}
 .lock{background:var(--ink);color:#fff;border-radius:22px;padding:22px 20px}.lock h2{font-size:24px;line-height:1.1;font-weight:800;font-stretch:110%;letter-spacing:-.02em;text-wrap:balance}.lock p{margin:10px 0 18px}.lock button{width:100%;margin-top:8px}.lock .go{background:var(--gold);color:var(--ink)}.lock .sec{background:#2a2f3a;color:#fff}.lock small{display:block;margin-top:14px;font-size:14px;color:#c9ccd4}
+.means{margin-top:16px;border-radius:18px;background:#fff6dc;padding:16px 18px}.means h3{margin:0;font-size:18px;font-weight:800;font-stretch:108%}.means p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -93,11 +94,13 @@ li span{max-width:58vw}
   <div class="idle" id="idle"><h2 data-t="idle"></h2><ul id="idles"></ul><button class="link" id="demo" style="justify-self:start" data-t="demo"></button></div>
   <ul class="steps" id="steps" role="status" hidden></ul>
   <div class="lock" id="lock" hidden><h2 data-t="lockh"></h2><p data-t="lockp"></p><button class="go" id="lsub" data-t="lsub"></button><button class="sec" id="ltrial" data-t="trial"></button><small data-t="lockn"></small></div>
+  <div class="lock" id="gate" hidden><h2 data-t="gateh"></h2><p data-t="gatep"></p><button class="go" id="gbot" data-t="gateb"></button><button class="sec" id="gtraps" data-t="gatet"></button><small data-t="gaten"></small></div>
   <div id="out" hidden aria-live="polite">
    <div class="verdict" id="v"><h2 id="vt"></h2><p id="vp"></p></div>
    <p class="meta" id="meta"></p>
+   <div class="means" id="means"><h3 data-t="means"></h3><div id="meanp"></div></div>
    <ul id="rows"></ul>
-   <div class="act"><button class="go" id="watch" data-t="watch"></button><p data-t="watchnote"></p><button class="sec" id="share" data-t="share"></button><button class="sec" id="again" data-t="again"></button></div>
+   <div class="act"><button class="go" id="ask" data-t="ask"></button><button class="sec" id="watch" data-t="watch" style="grid-column:1/3"></button><p data-t="watchnote"></p><button class="sec" id="share" data-t="share"></button><button class="sec" id="again" data-t="again"></button></div>
   </div>
  </section>
  <section id="t1" hidden><div class="head"><h2 data-t="feed"></h2><p id="feedn"></p></div><ul class="list" id="feed"></ul><p class="foot" id="upd"></p></section>
@@ -120,7 +123,7 @@ let L=store.get('lang')||(LANGS.includes(q.get('l'))?q.get('l'):/^zh/i.test((use
 let last=null,cur='',run=0,tab=0,feed=null,links=null,hintKey='nets';
 const fill=(s,p)=>s.replace(/\{(\w+)\}/g,(m,k)=>p&&p[k]!=null?p[k]:''),T=(k,p)=>fill(TX[L][k],p),short=a=>a.slice(0,6)+'…'+a.slice(-4);
 const ago=s=>{const m=Math.max(0,(Date.now()/1000-s)/60),u=T0('ago');return m<1?T('now'):m<60?Math.round(m)+' '+u[0]:m<1440?Math.round(m/60)+' '+u[1]:Math.round(m/1440)+' '+u[2]},T0=k=>TX[L][k];
-const hint=k=>{hintKey=k;$('hint').textContent=T(k)+(ready&&!paid()&&['nets','done'].includes(k)?'. '+T('left',{n:left()}):'')};let ready=false;
+const hint=k=>{hintKey=k;$('hint').textContent=T(k)+(ready&&inTg&&!paid()&&['nets','done'].includes(k)?'. '+T('left',{n:left()}):'')};let ready=false;
 // opening our own bot from the mini app: Telegram shows the chat, so the app closes itself
 const open=(arg,group)=>{const u=BOT+(group?'?startgroup=':'?start=')+arg;if(inTg){tg.openTelegramLink(u);if(!group)setTimeout(()=>tg.close(),300)}else location.href=u};
 const buzz=v=>{try{tg.HapticFeedback.notificationOccurred(v==='r'?'error':v==='y'?'warning':'success')}catch(e){}};
@@ -128,7 +131,7 @@ const buzz=v=>{try{tg.HapticFeedback.notificationOccurred(v==='r'?'error':v==='y
 // free checks: 2 different tokens a day. A subscriber opens the app from the bot with a signed pass, checked here with the bot's public key
 const FREE=2,today=()=>new Date().toISOString().slice(0,10),cloud=inTg&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9')?tg.CloudStorage:null;
 const used=()=>{const u=store.get('used',{});return u.d===today()?u.a:[]},save=a=>{store.set('used',{d:today(),a});if(cloud)try{cloud.setItem('used',JSON.stringify({d:today(),a}))}catch(e){}};
-if(cloud)try{cloud.getItem('used',(e,v)=>{try{const u=JSON.parse(v||'{}');if(u.d===today()){save([...new Set([...used(),...u.a])]);hint(hintKey)}}catch(x){}})}catch(e){}
+const synced=new Promise(ok=>{setTimeout(ok,1500);if(!cloud)return ok();try{cloud.getItem('used',(e,v)=>{try{const u=JSON.parse(v||'{}');if(u.d===today()){save([...new Set([...used(),...u.a])]);hint(hintKey)}}catch(x){}ok()})}catch(e){ok()}});
 let until=0;
 async function pass(key){
   const k=q.get('k')||store.get('pass','');if(!k||!key||!user)return;
@@ -137,9 +140,9 @@ async function pass(key){
     if(id===String(user.id)&&await crypto.subtle.verify(A,pub,raw,new TextEncoder().encode(m))){until=+end;store.set('pass',k)}}catch(e){}
 }
 const paid=()=>Math.max(until,store.get('bought',0))*1000>Date.now(),low=a=>TB.isEvm(a)?a.toLowerCase():a;
-const isTrap=a=>!!(feed&&feed.traps.some(x=>x.t===low(a)))||low(a)===DEMO,left=()=>Math.max(0,FREE-used().length),may=a=>paid()||isTrap(a)||used().includes(low(a))||left()>0;
+const isTrap=a=>!!(feed&&feed.traps.some(x=>x.t===low(a)))||low(a)===DEMO,left=()=>Math.max(0,FREE-used().length),may=a=>paid()||isTrap(a)||inTg&&(used().includes(low(a))||left()>0);   // the count lives in the Telegram account; an ordinary browser shows only known traps and sends everything else to the bot
 const DEMO='0x73e14cdf05f024258cb287a98dc94de3e289ffff';
-const view=k=>['idle','steps','lock','out'].forEach(x=>$(x).hidden=x!==k);
+const view=k=>['idle','steps','lock','gate','out'].forEach(x=>$(x).hidden=x!==k);
 const STEPS=['net','owner','launch'];let ok={};
 function drawSteps(){$('steps').replaceChildren(...STEPS.map(k=>{const li=el('li');li.style.setProperty('--c',k in ok?C.g:C.n);li.append(el('i'),el('b',T('s'+k)+(ok[k]?': '+ok[k]:'')));return li}))}
 
@@ -149,14 +152,19 @@ function show(){
   $('vt').textContent=T(x.v.toUpperCase());$('vp').textContent=T(x.v==='r'?(launch?'Rl':'Rc'):x.v==='y'?(warn?'Yh':'Yn'):'Gt');
   $('meta').textContent=(x.name?x.name+' · ':'')+x.chain+' · '+x.addr;
   $('rows').replaceChildren(...x.rows.map(([c,k,t,p])=>{const li=el('li');li.style.setProperty('--c',C[c]);li.append(el('i'),el('b',T0('k')[k]),el('span',t.map(z=>fill(T0('v')[z],p)).join(', ')));return li}));
+  const M=T0('mean'),F={bundlev:'bundle',bundlew:'bundle',linkedv:'linked',gone:'gone',gonec:'gonec',dumped:'dumped',honeypot:'honeypot',chbal:'chbal',oversupply:'chbal',black:'block',pause:'block',freezeon:'block',notransfer:'block',hidown:'hidden',takeback:'hidden',kill:'hidden',proxy:'proxy',mint:'mint'},O=['honeypot','dumped','gone','bundle','linked','chbal','block','farm','tax','hidden','proxy','mint','thin','top','gonec','nodata','green'],S={};
+  if(x.v==='g')S.green=M.green;
+  for(const[c,k,t,p]of x.rows){if(c==='r'||c==='y'){const w=k==='farm'?'farm':k==='taxes'?'tax':k==='top'&&t[0]==='hold'?'top':k==='liq'?'thin':'';if(w)S[w]=fill(M[w],w==='tax'?{n:Math.max(parseFloat(p.b)||0,parseFloat(p.s)||0)}:w==='top'?{n:p.p}:p);for(const z of t)if(F[z])S[F[z]]=fill(M[F[z]],p)}}
+  if(x.v==='y'&&!Object.keys(S).length)S.nodata=M.nodata;
+  const m=O.filter(k=>S[k]).slice(0,3);$('means').hidden=!m.length;$('meanp').replaceChildren(...m.map(k=>el('p',S[k])));
   view('out');
 }
 async function go(raw){
   const id=++run;let a=TB.isEvm(raw.trim())||TB.isSol(raw.trim())?raw.trim():'';
   if(!a&&raw.trim()){$('go').disabled=true;a=await TB.resolve(raw);$('go').disabled=false;if(id!==run)return}
   if(!a){hint(raw.trim()?'bad':'empty');$('a').focus();return}
-  $('go').disabled=true;$('go').textContent=T('wait');$('a').blur();if(!feed)await loadFeed();await boot;if(id!==run)return;
-  if(!may(a)){$('go').disabled=false;$('go').textContent=T('go');last=null;hint('nets');view('lock');return}
+  $('go').disabled=true;$('go').textContent=T('wait');$('a').blur();if(!feed)await loadFeed();await boot;await synced;if(id!==run)return;
+  if(!may(a)){$('go').disabled=false;$('go').textContent=T('go');last=null;cur=a;hint('nets');view(inTg?'lock':'gate');return}
   ok={};drawSteps();view('steps');hint('usually');
   const t0=Date.now(),clock=setInterval(()=>{if(id===run)$('hint').textContent=T('usually')+' · '+Math.round((Date.now()-t0)/1000)+' '+T('sec')},1000);
   let x=null;try{x=await TB.check(a,(feed||{}).traps,(k,name)=>{if(id===run){ok[k]=name||'';drawSteps()}})}catch(e){}
@@ -198,6 +206,7 @@ $('demo').addEventListener('click',async()=>{const f=feed||await loadFeed(),a=f&
 $('again').addEventListener('click',()=>{$('a').value=cur;scrollTo(0,0);go(cur)});
 $('watch').addEventListener('click',()=>open('w_'+cur));
 $('share').addEventListener('click',()=>{const t=T('sharet',{v:{r:'🔴',y:'🟡',g:'🟢'}[last.v]+' '+T(last.v.toUpperCase()),a:last.name||short(cur)}),u='https://t.me/share/url?url='+encodeURIComponent(BOT+'?start=s_'+cur)+'&text='+encodeURIComponent(t);if(inTg)tg.openTelegramLink(u);else window.open(u,'_blank','noopener')});
+$('ask').addEventListener('click',()=>open('a_'+cur));$('gbot').addEventListener('click',()=>open('site_'+cur));$('gtraps').addEventListener('click',()=>pick(1));
 $('lsub').addEventListener('click',()=>pick(3));$('ltrial').addEventListener('click',()=>open('trial'));
 $('clear').addEventListener('click',()=>{store.set('mine',[]);drawMine()});
 const boot=fetch('links.json').then(r=>r.ok?r.json():null).then(async j=>{links=j;if(tab===3)drawPlans();await pass(j&&j.key)}).catch(()=>{}).then(()=>{ready=true;hint(hintKey)});
