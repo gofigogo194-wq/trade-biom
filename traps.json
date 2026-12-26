@@ -1,12 +1,37 @@
 {
- "updated": 1798293336,
+ "updated": 1798310887,
  "stats": {
-  "flagged": 6,
-  "dumped": 5,
-  "median": null,
-  "bnb": 45.1
+  "flagged": 8,
+  "dumped": 7,
+  "median": 53,
+  "bnb": 55.3
  },
  "traps": [
+  {
+   "t": "0xf2459e8563d8c52c7686c62fd9c1e2ae1ec1ffff",
+   "at": 1798297171,
+   "post": 19,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.1,
+   "name": "币安人",
+   "gone": 0,
+   "creator": "0x213d0f5c490d568e6c58ae3cc7bb0edfa339240e"
+  },
+  {
+   "t": "0x191dc778d19ceb9b756ba8309297a7fb667affff",
+   "at": 1798296249,
+   "post": 17,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.1,
+   "dumped": 1,
+   "out": 6.1,
+   "min": 5,
+   "name": "币安人",
+   "gone": 1,
+   "creator": "0x621c72691e9f2d46ce5eb9626deebcce73f9724c"
+  },
   {
    "t": "0x359455e5bf5eabdc3873872c34ad7350f953ffff",
    "at": 1798292837,
@@ -16,7 +41,10 @@
    "bnb": 5.2,
    "name": "币安人",
    "gone": 0,
-   "creator": "0xc6a29dd09cbc4bc5a787211b4cea508bd59944ef"
+   "creator": "0xc6a29dd09cbc4bc5a787211b4cea508bd59944ef",
+   "dumped": 1,
+   "out": 7.1,
+   "min": 53
   },
   {
    "t": "0x73e14cdf05f024258cb287a98dc94de3e289ffff",
