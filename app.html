@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRADE BIOM: token check</title>
+<meta name="description" content="Quick token check inside Telegram: honeypot, taxes, owner rights, holders and liquidity.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Mono;src:url(mono.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--gold:#ffc21a;--ink:#10131a;--red:#d9281c;--yellow:#f5b400;--green:#12803f;--soft:#5a5f6b;--line:#e2e4e8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:var(--tg-viewport-stable-height,100vh);background:#fff;color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,ul{margin:0}
+.in{width:min(560px,100%);margin-inline:auto}
+.top{background:var(--gold);padding:calc(18px + var(--tg-content-safe-area-inset-top,0px)) 18px 22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-stretch:112%;font-size:16px}
+.brand img{width:30px;height:30px}
+h1{font-size:34px;line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.028em;margin:22px 0 18px;text-wrap:balance}
+form{display:grid;gap:8px;background:#fff;border-radius:20px;padding:8px}
+.field{display:flex;align-items:center}
+input{flex:1;border:0;background:none;color:var(--ink);font:500 16px Mono,ui-monospace,monospace;min-height:50px;padding:0 12px;outline:0}
+input::placeholder{color:#6a6f7b}
+form:focus-within{box-shadow:0 0 0 3px var(--ink)}
+button{font:700 17px Archivo,system-ui,sans-serif;border:0;border-radius:14px;min-height:52px;padding:0 20px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{background:var(--ink);color:#fff;width:100%}
+.go:disabled{opacity:.6}
+.link{background:none;color:var(--ink);min-height:44px;padding:0;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hint{font-size:15px;font-weight:500;margin-top:10px}
+main{padding:22px 18px calc(28px + var(--tg-safe-area-inset-bottom,0px))}
+.verdict{border-radius:22px;padding:20px;color:#fff;background:var(--c)}
+.verdict.y{color:var(--ink)}
+.verdict h2{font-size:26px;line-height:1.08;font-weight:800;font-stretch:110%;letter-spacing:-.02em;text-wrap:balance}
+.verdict p{margin-top:8px}
+.meta{font:500 13px/1.5 Mono,monospace;color:var(--soft);margin:14px 2px 0;overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin-top:12px}
+li{display:grid;grid-template-columns:16px 1fr auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
+li i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+li b{font-weight:600}
+li span{color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.next{margin-top:20px;background:var(--gold);border-radius:22px;padding:20px}
+.next h2{font-size:22px;line-height:1.12;font-weight:800;font-stretch:108%;letter-spacing:-.015em}
+.next p{margin:8px 0 16px}
+.idle{display:grid;gap:16px}
+.idle h2{font-size:22px;font-weight:800;font-stretch:108%;letter-spacing:-.015em}
+.idle li{grid-template-columns:16px 1fr}
+.foot{color:var(--soft);font-size:14px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+ <div class="brand"><img src="logo.svg" alt="">TRADE BIOM</div>
+ <h1>Check a token before you buy</h1>
+ <form id="f" novalidate>
+  <div class="field"><input id="a" aria-label="Token address" aria-describedby="hint" placeholder="0x… or Solana address" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <button class="go" id="go">Check token</button>
+ </form>
+ <p class="hint" id="hint" role="status">BNB Chain, Solana, Ethereum, Base, Arbitrum</p>
+</div></div>
+<main class="in">
+ <section class="idle" id="idle">
+  <h2>What you get here</h2>
+  <ul>
+   <li style="--c:var(--red)"><i></i><b>Honeypot and trading taxes</b></li>
+   <li style="--c:var(--yellow)"><i></i><b>What the owner can still change</b></li>
+   <li style="--c:var(--green)"><i></i><b>Top holders and liquidity</b></li>
+  </ul>
+  <button class="link" id="demo" style="justify-self:start">Try it on a real trap</button>
+ </section>
+ <section id="out" hidden aria-live="polite">
+  <div class="verdict" id="v"><h2 id="vt"></h2><p id="vp"></p></div>
+  <p class="meta" id="meta"></p>
+  <ul id="rows"></ul>
+  <div class="next"><h2 id="nt"></h2><p id="np"></p><button class="go" id="bot">Run the full check in the bot</button></div>
+ </section>
+ <p class="foot">Contract data: GoPlus, RugCheck. Market data: DexScreener. Information, not financial advice.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const tg=window.Telegram&&Telegram.WebApp,inTg=!!(tg&&tg.initData);
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#ffc21a');tg.setBackgroundColor('#ffffff')}catch(e){}}
+const DEMO='0x5f338cf31e99589388510ce7332fbfa8c351ffff';
+const CHAIN={bsc:[56,'BNB Chain'],ethereum:[1,'Ethereum'],base:[8453,'Base'],arbitrum:[42161,'Arbitrum'],polygon:[137,'Polygon'],avalanche:[43114,'Avalanche'],optimism:[10,'Optimism']};
+const GP='https://api.gopluslabs.io/api/v1/';
+const C={r:'var(--red)',y:'var(--yellow)',g:'var(--green)',n:'#b9bdc6',i:'#b9bdc6'};
+const isEvm=a=>/^0x[0-9a-fA-F]{40}$/.test(a),isSol=a=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
+const get=async u=>{const s=new AbortController(),t=setTimeout(()=>s.abort(),12000);try{const r=await fetch(u,{signal:s.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const soft=p=>p.catch(()=>null);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+let cur='',run=0;
+
+// one row = [level, name, value]; n: the source gave no answer, i: issuer rights of a token with a large pool, normal for stablecoins
+const flag=(g,k,bad,level='r')=>{const v=g[k];const x=v&&typeof v==='object'?v.status:v;return x===undefined||x===null||x===''?null:String(x)==='1'?[level,bad]:0};
+function group(name,ok,tests,big){
+  const known=tests.filter(t=>t!==null),hit=known.filter(Boolean);
+  if(!known.length)return['n',name,'no data'];
+  if(!hit.length)return['g',name,ok];
+  return[big?'i':hit.some(h=>h[0]==='r')?'r':'y',name,hit.map(h=>h[1]).join(', ')];
+}
+function tax(g,big){
+  const p=['buy_tax','sell_tax'].map(k=>g[k]===''||g[k]==null?null:+g[k]);
+  if(p.every(x=>x===null))return['n','Taxes','no data'];
+  const m=Math.max(...p.map(x=>x||0)),t=p.map((x,i)=>x===null?'':(i?'sell ':'buy ')+(x*100).toFixed(x&&x<.01?1:0)+'%').filter(Boolean).join(', ');
+  return[m>=.1?'r':m>=.03?'y':'g','Taxes',t];
+}
+const DEAD=/^0x0{24,}/i;
+function holders(list){
+  if(!list||!list.length)return['n','Top 10 holders','no data'];
+  const p=list.slice(0,10).filter(h=>!+h.is_contract&&!+h.is_locked&&!DEAD.test(h.address||'')).map(h=>+h.percent||0);
+  if(p.some(x=>x>1))return['r','Top 10 holders','more than the supply'];
+  const s=p.reduce((a,b)=>a+b,0);return[s>.5?'y':'g','Top 10 holders','hold '+Math.round(s*100)+'%'];
+}
+function pool(pairs){
+  if(!pairs.length)return null;
+  return pairs.reduce((a,b)=>((b.liquidity||{}).usd||0)>((a.liquidity||{}).usd||0)?b:a);
+}
+async function evm(a){
+  const d=await soft(get('https://api.dexscreener.com/latest/dex/tokens/'+a));
+  const pairs=(d&&d.pairs)||[],n={};pairs.forEach(p=>n[p.chainId]=(n[p.chainId]||0)+1);
+  const ch=Object.keys(n).sort((x,y)=>n[y]-n[x])[0]||'bsc',c=CHAIN[ch];
+  const p=pool(pairs.filter(x=>x.chainId===ch)),liq=p?((p.liquidity||{}).usd||0):0,big=liq>=1e6;
+  const r=c&&await soft(get(GP+'token_security/'+c[0]+'?contract_addresses='+a)),g=(r&&r.result&&r.result[a.toLowerCase()])||null;
+  const rows=[];
+  if(g){
+    rows.push(group('Can be sold','yes',[flag(g,'is_honeypot','honeypot'),flag(g,'cannot_sell_all','cannot sell all')]));
+    rows.push(tax(g,big));
+    rows.push(group('Owner rights','nothing dangerous',[flag(g,'owner_change_balance','can change balances'),flag(g,'hidden_owner','hidden owner'),flag(g,'can_take_back_ownership','can take back ownership'),flag(g,'is_blacklisted','blacklist'),flag(g,'transfer_pausable','can pause transfers')],big));
+    rows.push(group('Supply and code','fixed',[flag(g,'is_mintable','more can be minted','y'),flag(g,'is_proxy','code can be replaced','y'),flag(g,'selfdestruct','can self-destruct')],big));
+    rows.push(holders(g.holders));
+  }
+  if(p)rows.push([liq<3000?'y':'g','Liquidity',usd(liq)]);
+  return{chain:c?c[1]:ch,bnb:ch==='bsc',rows,full:!!g,name:p&&p.baseToken&&p.baseToken.address.toLowerCase()===a.toLowerCase()?p.baseToken.symbol:(g&&g.token_symbol)||'',found:!!(g||p)};
+}
+async function sol(a){
+  const[d,r,rc]=await Promise.all([soft(get('https://api.dexscreener.com/latest/dex/tokens/'+a)),soft(get(GP+'solana/token_security?contract_addresses='+a)),soft(get('https://api.rugcheck.xyz/v1/tokens/'+a+'/report'))]);
+  const p=pool(((d&&d.pairs)||[]).filter(x=>x.chainId==='solana')),g=r&&r.result&&r.result[a],liq=p?((p.liquidity||{}).usd||0):0,big=liq>=1e6,rows=[];
+  if(rc){
+    const sup=+((rc.token||{}).supply)||0,amt=(rc.insiderNetworks||[]).reduce((s,x)=>s+(+x.tokenAmount||0),0),k=+rc.graphInsidersDetected||0,pc=sup?amt/sup*100:0;
+    rows.push([rc.rugged?'r':'g','Already rugged',rc.rugged?'yes':'no']);
+    rows.push([k>=3&&pc>=10?'r':k>=2&&pc>=3?'y':'g','Linked wallets',k?k+' hold '+Math.round(pc)+'%':'none found']);
+  }
+  if(g){
+    rows.push(group('Can be frozen','no',[flag(g,'freezable','freeze authority is on'),flag(g,'non_transferable','cannot be transferred')],big));
+    rows.push(group('Supply','fixed',[flag(g,'mintable','more can be minted','y')]));
+    rows.push(group('Owner rights','nothing dangerous',[flag(g,'balance_mutable_authority','can change balances'),flag(g,'closable','account can be closed','y')],big));
+  }
+  if(p)rows.push([liq<3000?'y':'g','Liquidity',usd(liq)]);
+  return{chain:'Solana',bnb:false,rows,full:!!(g&&rc),name:p&&p.baseToken.address===a?p.baseToken.symbol:'',found:!!(g||p||(rc&&rc.token))};
+}
+function show(a,x){
+  const lv=x.rows.map(r=>r[0]),part=!x.full||lv.includes('n'),v=lv.includes('r')?'r':lv.includes('y')||(part&&!(x.bnb&&x.full))?'y':'g';
+  const bad=x.rows.filter(r=>r[0]==='r'||r[0]==='y').length;
+  // on BNB Chain the launch block is checked only by the bot, so a clean contract is not shown as a final green
+  const calm=v==='g'&&x.bnb;
+  $('v').style.setProperty('--c',calm?'var(--ink)':C[v]);$('v').className='verdict'+(v==='y'?' y':'');
+  $('vt').textContent=v==='r'?'Red: do not buy':v==='y'?'Yellow: be careful':calm?(part?'No trap signs in the contract':'The contract is clean'):'Green: no known traps found';
+  $('vp').textContent=v==='r'?'The contract has trap signs, listed below.':v==='y'?(bad?'There are warning signs, listed below.':'Some data is not available, so this check is not complete.'):calm?(part?'Some data is not available yet. ':'')+'One question is left: who bought in the launch block?':'Every check here came back clean.';
+  $('meta').textContent=(x.name?x.name+' · ':'')+x.chain+' · '+a;
+  const L=$('rows');L.textContent='';
+  for(const[c,k,t]of x.rows){const li=document.createElement('li'),i=document.createElement('i'),b=document.createElement('b'),s=document.createElement('span');li.style.setProperty('--c',C[c]);b.textContent=k;s.textContent=t;li.append(i,b,s);L.append(li)}
+  $('nt').textContent=x.bnb?'See who bought first':'Get the full verdict';
+  $('np').textContent=x.bnb?'The bot reads the launch block: creator bundles, bot farms and early dumps on four.meme and Flap.':'The bot gives one verdict with every reason, and you can share it with your chat.';
+  $('idle').hidden=true;$('out').hidden=false;
+  try{tg.HapticFeedback.notificationOccurred(v==='r'?'error':v==='y'?'warning':'success')}catch(e){}
+}
+async function go(a){
+  a=a.trim();const h=$('hint');
+  if(!isEvm(a)&&!isSol(a)){h.textContent=a?'That is not a full token address. Copy it from the token page and paste it again.':'Paste a token address first.';$('a').focus();return}
+  const id=++run;$('go').disabled=true;$('go').textContent='Checking…';h.textContent='Usually takes a few seconds';$('a').blur();
+  let x=null;try{x=isEvm(a)?await evm(a):await sol(a)}catch(e){}
+  if(id!==run)return;
+  $('go').disabled=false;$('go').textContent='Check token';cur=a;
+  if(!x||!x.found){$('out').hidden=true;$('idle').hidden=false;h.textContent=x?'No token data at this address. Check the address and try again.':'The data source did not answer. Try again in a minute.';return}
+  h.textContent='Check finished';show(a,x);
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();go($('a').value)});
+$('demo').addEventListener('click',()=>{$('a').value=DEMO;go(DEMO)});
+$('bot').addEventListener('click',()=>{const u='https://t.me/TRADE_BIOMBOT?start=app_'+cur;if(inTg)tg.openTelegramLink(u);else location.href=u});
+const q=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||new URLSearchParams(location.search).get('t')||'';
+if(isEvm(q)||isSol(q)){$('a').value=q;go(q)}
+}
+</script>
+</body>
+</html>
