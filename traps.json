@@ -1,8 +1,8 @@
 {
- "updated": 1798293000,
+ "updated": 1798293336,
  "stats": {
   "flagged": 6,
-  "dumped": 4,
+  "dumped": 5,
   "median": null,
   "bnb": 45.1
  },
@@ -63,7 +63,10 @@
    "net": "BNB Chain",
    "w": 30,
    "bnb": 5.2,
-   "name": "招财牛"
+   "name": "招财牛",
+   "gone": 1,
+   "creator": "0xd5641a0fbdbabfe407efa82c02744b27f376e89d",
+   "dumped": 1
   },
   {
    "t": "0xd48d5af09f406b0f206c90e5013309ba02c4ffff",
