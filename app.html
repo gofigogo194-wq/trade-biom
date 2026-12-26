@@ -122,8 +122,9 @@ function pool(pairs){
 }
 async function evm(a){
   const d=await soft(get('https://api.dexscreener.com/latest/dex/tokens/'+a));
-  const pairs=(d&&d.pairs)||[],n={};pairs.forEach(p=>n[p.chainId]=(n[p.chainId]||0)+1);
-  const ch=Object.keys(n).sort((x,y)=>n[y]-n[x])[0]||'bsc',c=CHAIN[ch];
+  const pairs=(d&&d.pairs)||[],n={};pairs.forEach(p=>n[p.chainId]=(n[p.chainId]||0)+((p.liquidity||{}).usd||0));
+  // PulseChain copies Ethereum addresses, so a network we can check always goes first
+  const ch=Object.keys(n).sort((x,y)=>(y in CHAIN)-(x in CHAIN)||n[y]-n[x])[0]||'bsc',c=CHAIN[ch];
   const p=pool(pairs.filter(x=>x.chainId===ch)),liq=p?((p.liquidity||{}).usd||0):0,big=liq>=1e6;
   const r=c&&await soft(get(GP+'token_security/'+c[0]+'?contract_addresses='+a)),g=(r&&r.result&&r.result[a.toLowerCase()])||null;
   const rows=[];
@@ -159,8 +160,8 @@ function show(a,x){
   // on BNB Chain the launch block is checked only by the bot, so a clean contract is not shown as a final green
   const calm=v==='g'&&x.bnb;
   $('v').style.setProperty('--c',calm?'var(--ink)':C[v]);$('v').className='verdict'+(v==='y'?' y':'');
-  $('vt').textContent=v==='r'?'Red: do not buy':v==='y'?'Yellow: be careful':calm?(part?'No trap signs in the contract':'The contract is clean'):'Green: no known traps found';
-  $('vp').textContent=v==='r'?'The contract has trap signs, listed below.':v==='y'?(bad?'There are warning signs, listed below.':'Some data is not available, so this check is not complete.'):calm?(part?'Some data is not available yet. ':'')+'One question is left: who bought in the launch block?':'Every check here came back clean.';
+  $('vt').textContent=v==='r'?'Red: do not buy':v==='y'?'Yellow: be careful':calm?'The contract looks normal. That is half the check.':'Green: no known traps found';
+  $('vp').textContent=v==='r'?'The contract has trap signs, listed below.':v==='y'?(bad?'There are warning signs, listed below.':'Some data is not available, so this check is not complete.'):calm?'A creator bundle does not show in the contract. Look at who bought in the launch block.':'Every check here came back clean.';
   $('meta').textContent=(x.name?x.name+' · ':'')+x.chain+' · '+a;
   const L=$('rows');L.textContent='';
   for(const[c,k,t]of x.rows){const li=document.createElement('li'),i=document.createElement('i'),b=document.createElement('b'),s=document.createElement('span');li.style.setProperty('--c',C[c]);b.textContent=k;s.textContent=t;li.append(i,b,s);L.append(li)}
