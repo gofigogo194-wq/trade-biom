@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gofigogo194-wq.github.io/trade-biom/sitemap.xml
