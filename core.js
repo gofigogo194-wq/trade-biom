@@ -55,11 +55,12 @@ const DEAD=/^0x0{24,}/i;
 function holders(l){if(!l||!l.length)return['n','top',['nodata']];const p=l.slice(0,10).filter(h=>!+h.is_contract&&!+h.is_locked&&!DEAD.test(h.address||'')).map(h=>+h.percent||0);if(p.some(x=>x>1))return['r','top',['oversupply']];const s=p.reduce((a,b)=>a+b,0);return[s>.5?'y':'g','top',['hold'],{p:Math.round(s*100)}]}
 const best=l=>l.length?l.reduce((a,b)=>((b.liquidity||{}).usd||0)>((a.liquidity||{}).usd||0)?b:a):null;
 const liqRow=(p,curve)=>{const q=(p.liquidity||{}).usd||0;return curve&&!q?['g','liq',['curve']]:[q<3000?'y':'g','liq',['raw'],{x:'$'+Math.round(q).toLocaleString('en-US')}]};
-async function evm(a,feed){
+async function evm(a,feed,on){
   const d=await soft(get(DS+a)),pairs=(d&&d.pairs)||[],n={};pairs.forEach(p=>n[p.chainId]=(n[p.chainId]||0)+((p.liquidity||{}).usd||0));
   // PulseChain copies Ethereum addresses, so a network we can check always goes first
   const ch=Object.keys(n).sort((x,y)=>(y in CHAIN)-(x in CHAIN)||n[y]-n[x])[0]||'bsc',c=CHAIN[ch],mine=pairs.filter(x=>x.chainId===ch),p=best(mine),big=!!p&&((p.liquidity||{}).usd||0)>=1e6;
-  const[r,l]=await Promise.all([c?soft(get(GP+'token_security/'+c[0]+'?contract_addresses='+a)):null,ch==='bsc'?launch(a,mine).catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>soft(launch(a,mine)))):null]);
+  on('net',c?c[1]:ch);const say=(k,p)=>Promise.resolve(p).then(x=>{on(k);return x});
+  const[r,l]=await Promise.all([say('owner',c?soft(get(GP+'token_security/'+c[0]+'?contract_addresses='+a)):null),say('launch',ch==='bsc'?launch(a,mine).catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>soft(launch(a,mine)))):null)]);
   const g=(r&&r.result&&r.result[a.toLowerCase()])||null,rows=[],hit=feed&&feed.find(x=>x.t===a.toLowerCase());
   const pad4=/(4444|ffff|7777|8888)$/i.test(a)&&ch==='bsc';
   if(l){
@@ -79,8 +80,9 @@ async function evm(a,feed){
   const full=!!g||!!l;
   return{addr:a,chain:c?c[1]:ch,net:ch,rows,full:full&&!rows.some(x=>x[0]==='n'&&x[1]==='bundle'),name:p&&p.baseToken&&p.baseToken.address.toLowerCase()===a.toLowerCase()?p.baseToken.symbol:(g&&g.token_symbol)||(hit&&hit.name)||'',found:!!(g||p||hit),launch:l};
 }
-async function sol(a){
-  const[d,r,rc]=await Promise.all([soft(get(DS+a)),soft(get(GP+'solana/token_security?contract_addresses='+a)),soft(get('https://api.rugcheck.xyz/v1/tokens/'+a+'/report'))]);
+async function sol(a,on){
+  on('net','Solana');const say=(k,p)=>p.then(x=>{on(k);return x});
+  const[d,r,rc]=await Promise.all([soft(get(DS+a)),say('owner',soft(get(GP+'solana/token_security?contract_addresses='+a))),say('launch',soft(get('https://api.rugcheck.xyz/v1/tokens/'+a+'/report')))]);
   const p=best(((d&&d.pairs)||[]).filter(x=>x.chainId==='solana')),g=r&&r.result&&r.result[a],big=!!p&&((p.liquidity||{}).usd||0)>=1e6,rows=[];
   if(rc){const sup=+((rc.token||{}).supply)||0,amt=(rc.insiderNetworks||[]).reduce((s,x)=>s+(+x.tokenAmount||0),0),k=+rc.graphInsidersDetected||0,pc=sup?amt/sup*100:0;
     rows.push([rc.rugged?'r':'g','rugged',[rc.rugged?'yes':'no']],k?[k>=3&&pc>=10?'r':k>=2&&pc>=3?'y':'g','linked',['linkedv'],{n:k,p:Math.round(pc)}]:['g','linked',['none']])}
@@ -92,7 +94,7 @@ const verdict=x=>{const l=x.rows.map(r=>r[0]);return l.includes('r')?'r':l.inclu
 // a DexScreener link points to a pool: find the token inside it
 async function resolve(s){s=s.trim();const m=s.match(/dexscreener\.com\/([a-z0-9]+)\/(0x[0-9a-fA-F]{40,64}|[1-9A-HJ-NP-Za-km-z]{32,44})/);if(m){const r=await soft(get('https://api.dexscreener.com/latest/dex/pairs/'+m[1]+'/'+m[2])),p=r&&(r.pairs||[r.pair])[0];if(p&&p.baseToken)return p.baseToken.address}
   const e=s.match(/\b0x[0-9a-fA-F]{40}\b/)||s.match(/(?:^|[^\w])([1-9A-HJ-NP-Za-km-z]{32,44})(?!\w)/);return e?(e[1]||e[0]):''}
-const check=async(a,feed)=>{const x=isEvm(a)?await evm(a,feed):await sol(a);x.v=verdict(x);return x};
+const check=async(a,feed,on=()=>{})=>{const x=isEvm(a)?await evm(a,feed,on):await sol(a,on);x.v=verdict(x);return x};
 return{check,resolve,isEvm,isSol,launch};
 })();
 if(typeof module!=='undefined')module.exports=TB;

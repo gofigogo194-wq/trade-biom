@@ -1,6 +1,7 @@
 // texts of the mini app: English, Chinese, Russian
 const TX={
 en:{title:'Check a token before you buy',ph:'Address or DexScreener link',go:'Check token',wait:'Checking…',nets:'BNB Chain, Solana, Ethereum, Base, Arbitrum',
+ left:'Free checks left today: {n}',sec:'s',snet:'Network and pool',sowner:'Selling, taxes, owner rights',slaunch:'Launch and linked wallets',lockh:'Your 2 free checks for today are used',lockp:'A subscription removes the limit here and in the bot, and adds dump alerts.',lsub:'See the plans',lockn:'Already subscribed? Open the app from the bot, so it can recognise you.',
  usually:'Usually takes a few seconds',done:'Check finished',bad:'That is not a full token address. Copy it from the token page and paste it again.',empty:'Paste a token address first.',none:'No token data at this address. Check the address and try again.',down:'The data source did not answer. Try again in a minute.',
  tabs:['Check','Traps','My tokens','Plans'],
  R:'Red: do not buy',Y:'Yellow: be careful',G:'Green: no known traps found',
@@ -11,9 +12,10 @@ en:{title:'Check a token before you buy',ph:'Address or DexScreener link',go:'Ch
  demo:'Try it on a real trap',idle:'What you get here',idles:['Who bought in the launch block','Honeypot, taxes and owner rights','Top holders and liquidity'],
  feed:'Latest traps',feedn:'{n} flagged by our recorder, {d} already dumped',launchline:'{n} wallets bought {v} BNB in the launch block',dmin:'dumped after {m} min',dgone:'bundle has sold',still:'bundle still holds',upd:'Updated {t}',nofeed:'The list did not load. Try again in a minute.',
  mine:'My tokens',minen:'The tokens you checked on this device.',nomine:'Nothing here yet. Check a token and it will be saved on this device.',clear:'Clear the list',
- plans:'Unlimited checks and dump alerts',plansn:'Paid with Telegram Stars. No card and no crypto transfer.',free:'Free',freet:'2 full checks a day in the bot, 30 a day in a group.',d:'{n} days',p7:'Unlimited checks in the bot, private trap alerts before the channel, dump alerts.',p30:'The same as the week, at a lower price per day.',group:'Group, {n} days',pg:'Unlimited checks of every address posted in your chat. Pay from inside the chat.',buy:'Get for {s} Stars',add:'Add to a chat',trial:'Try 3 days free',paid:'Payment received. The bot has turned your subscription on.',
+ plans:'Unlimited checks and dump alerts',plansn:'Paid with Telegram Stars. No card and no crypto transfer.',free:'Free',freet:'2 checks a day here, 2 in the bot, 30 in a group.',d:'{n} days',p7:'Unlimited checks in the bot, private trap alerts before the channel, dump alerts.',p30:'The same as the week, at a lower price per day.',group:'Group, {n} days',pg:'Unlimited checks of every address posted in your chat. Pay from inside the chat.',buy:'Get for {s} Stars',add:'Add to a chat',trial:'Try 3 days free',paid:'Payment received. The bot has turned your subscription on.',
  foot:'Data: BNB Chain, GoPlus, RugCheck, DexScreener. Information, not financial advice.',sharet:'{v} {a}\nCheck any token before you buy:',ago:['min ago','h ago','d ago'],now:'just now'},
 zh:{title:'买币之前先检查',ph:'代币地址或 DexScreener 链接',go:'检查代币',wait:'正在检查…',nets:'BNB Chain、Solana、Ethereum、Base、Arbitrum',
+ left:'今天还剩 {n} 次免费检查',sec:'秒',snet:'网络和池子',sowner:'能否卖出、税率、所有者权限',slaunch:'发射和关联钱包',lockh:'今天的 2 次免费检查已用完',lockp:'订阅后，这里和机器人里都没有次数限制，还有砸盘提醒。',lsub:'查看套餐',lockn:'已经订阅？请从机器人里打开应用，这样才能识别你。',
  usually:'通常只要几秒',done:'检查完成',bad:'这不是完整的代币地址。请从代币页面重新复制。',empty:'请先粘贴代币地址。',none:'这个地址没有代币数据。请检查地址后重试。',down:'数据源没有响应，请一分钟后重试。',
  tabs:['检查','陷阱','我的代币','套餐'],
  R:'红色：不要买',Y:'黄色：小心',G:'绿色：未发现已知陷阱',
@@ -24,9 +26,10 @@ zh:{title:'买币之前先检查',ph:'代币地址或 DexScreener 链接',go:'�
  demo:'看一个真实陷阱',idle:'这里能查什么',idles:['谁在发射区块里买入','貔貅、税率和所有者权限','大户持仓和流动性'],
  feed:'最新陷阱',feedn:'我们的记录标记了 {n} 个，其中 {d} 个已经砸盘',launchline:'{n} 个钱包在发射区块买入 {v} BNB',dmin:'{m} 分钟后砸盘',dgone:'捆绑钱包已卖出',still:'捆绑钱包仍在持有',upd:'更新于 {t}',nofeed:'列表没有加载成功，请一分钟后重试。',
  mine:'我的代币',minen:'你在这台设备上检查过的代币。',nomine:'这里还没有内容。检查一个代币后会保存在这台设备上。',clear:'清空列表',
- plans:'无限次检查和砸盘提醒',plansn:'用 Telegram 星星支付，不需要银行卡，也不需要转加密货币。',free:'免费',freet:'机器人里每天 2 次完整检查，群里每天 30 次。',d:'{n} 天',p7:'机器人无限次检查，比频道更早的私聊陷阱提醒，砸盘提醒。',p30:'内容和 7 天一样，每天的价格更低。',group:'群组 {n} 天',pg:'群里发的每个地址都无限次检查。请在群里付款。',buy:'{s} 颗星星开通',add:'加到群里',trial:'免费试用 3 天',paid:'已收到付款，机器人已为你开通订阅。',
+ plans:'无限次检查和砸盘提醒',plansn:'用 Telegram 星星支付，不需要银行卡，也不需要转加密货币。',free:'免费',freet:'这里每天 2 次，机器人里每天 2 次，群里每天 30 次。',d:'{n} 天',p7:'机器人无限次检查，比频道更早的私聊陷阱提醒，砸盘提醒。',p30:'内容和 7 天一样，每天的价格更低。',group:'群组 {n} 天',pg:'群里发的每个地址都无限次检查。请在群里付款。',buy:'{s} 颗星星开通',add:'加到群里',trial:'免费试用 3 天',paid:'已收到付款，机器人已为你开通订阅。',
  foot:'数据来源：BNB Chain、GoPlus、RugCheck、DexScreener。仅供参考，不构成投资建议。',sharet:'{v} {a}\n买币之前先检查：',ago:['分钟前','小时前','天前'],now:'刚刚'},
 ru:{title:'Проверьте токен до покупки',ph:'Адрес или ссылка DexScreener',go:'Проверить токен',wait:'Проверяю…',nets:'BNB Chain, Solana, Ethereum, Base, Arbitrum',
+ left:'Бесплатных проверок сегодня: {n}',sec:'с',snet:'Сеть и пул',sowner:'Продажа, налоги, права владельца',slaunch:'Запуск и связанные кошельки',lockh:'Две бесплатные проверки на сегодня использованы',lockp:'Подписка снимает лимит здесь и в боте и включает сигналы о сливе.',lsub:'Посмотреть подписку',lockn:'Уже есть подписка? Откройте приложение из бота, тогда оно вас узнает.',
  usually:'Обычно это несколько секунд',done:'Проверка завершена',bad:'Это не полный адрес токена. Скопируйте его со страницы токена ещё раз.',empty:'Сначала вставьте адрес токена.',none:'По этому адресу нет данных о токене. Проверьте адрес и повторите.',down:'Источник данных не ответил. Повторите через минуту.',
  tabs:['Проверка','Ловушки','Мои токены','Подписка'],
  R:'Красный: не покупать',Y:'Жёлтый: осторожно',G:'Зелёный: известных ловушек нет',
@@ -37,7 +40,7 @@ ru:{title:'Проверьте токен до покупки',ph:'Адрес и�
  demo:'Показать настоящую ловушку',idle:'Что здесь видно',idles:['Кто купил в блоке запуска','Запрет продажи, налоги, права владельца','Крупные держатели и ликвидность'],
  feed:'Свежие ловушки',feedn:'Наша запись нашла {n}, из них слили {d}',launchline:'связка из {n} кошельков купила на {v} BNB',dmin:'слили через {m} мин',dgone:'связка продала',still:'связка пока держит',upd:'Обновлено {t}',nofeed:'Список не загрузился. Повторите через минуту.',
  mine:'Мои токены',minen:'Токены, которые вы проверяли на этом устройстве.',nomine:'Здесь пока пусто. Проверьте токен, и он сохранится на этом устройстве.',clear:'Очистить список',
- plans:'Проверки без лимита и сигналы о сливе',plansn:'Оплата звёздами Telegram. Карта и перевод криптовалюты не нужны.',free:'Бесплатно',freet:'2 полные проверки в день в боте, 30 в день в чате.',d:'{n} дней',p7:'Проверки в боте без лимита, сигналы о ловушках раньше канала, слежка за сливом.',p30:'То же, что на неделю, но день обходится дешевле.',group:'Чат, {n} дней',pg:'Без лимита для всех адресов в вашем чате. Оплата внутри чата.',buy:'Подключить за {s} звёзд',add:'Добавить в чат',trial:'3 дня бесплатно',paid:'Оплата получена. Бот включил вашу подписку.',
+ plans:'Проверки без лимита и сигналы о сливе',plansn:'Оплата звёздами Telegram. Карта и перевод криптовалюты не нужны.',free:'Бесплатно',freet:'2 проверки в день здесь, 2 в боте, 30 в чате.',d:'{n} дней',p7:'Проверки в боте без лимита, сигналы о ловушках раньше канала, слежка за сливом.',p30:'То же, что на неделю, но день обходится дешевле.',group:'Чат, {n} дней',pg:'Без лимита для всех адресов в вашем чате. Оплата внутри чата.',buy:'Подключить за {s} звёзд',add:'Добавить в чат',trial:'3 дня бесплатно',paid:'Оплата получена. Бот включил вашу подписку.',
  foot:'Данные: BNB Chain, GoPlus, RugCheck, DexScreener. Это информация, а не финансовый совет.',sharet:'{v} {a}\nПроверьте токен до покупки:',ago:['мин назад','ч назад','дн назад'],now:'только что'}
 };
 if(typeof module!=='undefined')module.exports=TX;

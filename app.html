@@ -74,6 +74,8 @@ nav button:focus-visible{outline-offset:-4px}
 .plan button{margin-top:8px}
 .note{background:var(--gold);border-radius:16px;padding:14px 16px;font-weight:600;margin-top:16px}
 li span{max-width:58vw}
+.steps{margin:0}.steps li{grid-template-columns:16px 1fr}.steps li i{transition:background .2s}
+.lock{background:var(--ink);color:#fff;border-radius:22px;padding:22px 20px}.lock h2{font-size:24px;line-height:1.1;font-weight:800;font-stretch:110%;letter-spacing:-.02em;text-wrap:balance}.lock p{margin:10px 0 18px}.lock button{width:100%;margin-top:8px}.lock .go{background:var(--gold);color:var(--ink)}.lock .sec{background:#2a2f3a;color:#fff}.lock small{display:block;margin-top:14px;font-size:14px;color:#c9ccd4}
 </style>
 </head>
 <body>
@@ -89,6 +91,8 @@ li span{max-width:58vw}
 <main class="in">
  <section id="t0">
   <div class="idle" id="idle"><h2 data-t="idle"></h2><ul id="idles"></ul><button class="link" id="demo" style="justify-self:start" data-t="demo"></button></div>
+  <ul class="steps" id="steps" role="status" hidden></ul>
+  <div class="lock" id="lock" hidden><h2 data-t="lockh"></h2><p data-t="lockp"></p><button class="go" id="lsub" data-t="lsub"></button><button class="sec" id="ltrial" data-t="trial"></button><small data-t="lockn"></small></div>
   <div id="out" hidden aria-live="polite">
    <div class="verdict" id="v"><h2 id="vt"></h2><p id="vp"></p></div>
    <p class="meta" id="meta"></p>
@@ -116,10 +120,28 @@ let L=store.get('lang')||(LANGS.includes(q.get('l'))?q.get('l'):/^zh/i.test((use
 let last=null,cur='',run=0,tab=0,feed=null,links=null,hintKey='nets';
 const fill=(s,p)=>s.replace(/\{(\w+)\}/g,(m,k)=>p&&p[k]!=null?p[k]:''),T=(k,p)=>fill(TX[L][k],p),short=a=>a.slice(0,6)+'…'+a.slice(-4);
 const ago=s=>{const m=Math.max(0,(Date.now()/1000-s)/60),u=T0('ago');return m<1?T('now'):m<60?Math.round(m)+' '+u[0]:m<1440?Math.round(m/60)+' '+u[1]:Math.round(m/1440)+' '+u[2]},T0=k=>TX[L][k];
-const hint=k=>{hintKey=k;$('hint').textContent=T(k)};
+const hint=k=>{hintKey=k;$('hint').textContent=T(k)+(ready&&!paid()&&['nets','done'].includes(k)?'. '+T('left',{n:left()}):'')};let ready=false;
 // opening our own bot from the mini app: Telegram shows the chat, so the app closes itself
 const open=(arg,group)=>{const u=BOT+(group?'?startgroup=':'?start=')+arg;if(inTg){tg.openTelegramLink(u);if(!group)setTimeout(()=>tg.close(),300)}else location.href=u};
 const buzz=v=>{try{tg.HapticFeedback.notificationOccurred(v==='r'?'error':v==='y'?'warning':'success')}catch(e){}};
+
+// free checks: 2 different tokens a day. A subscriber opens the app from the bot with a signed pass, checked here with the bot's public key
+const FREE=2,today=()=>new Date().toISOString().slice(0,10),cloud=inTg&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9')?tg.CloudStorage:null;
+const used=()=>{const u=store.get('used',{});return u.d===today()?u.a:[]},save=a=>{store.set('used',{d:today(),a});if(cloud)try{cloud.setItem('used',JSON.stringify({d:today(),a}))}catch(e){}};
+if(cloud)try{cloud.getItem('used',(e,v)=>{try{const u=JSON.parse(v||'{}');if(u.d===today()){save([...new Set([...used(),...u.a])]);hint(hintKey)}}catch(x){}})}catch(e){}
+let until=0;
+async function pass(key){
+  const k=q.get('k')||store.get('pass','');if(!k||!key||!user)return;
+  try{const i=k.lastIndexOf('.'),m=k.slice(0,i),[id,end]=m.split('.'),raw=Uint8Array.from(atob(k.slice(i+1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),A='RSASSA-PKCS1-v1_5';
+    const pub=await crypto.subtle.importKey('jwk',{kty:'RSA',n:key,e:'AQAB',alg:'RS256',ext:true},{name:A,hash:'SHA-256'},false,['verify']);
+    if(id===String(user.id)&&await crypto.subtle.verify(A,pub,raw,new TextEncoder().encode(m))){until=+end;store.set('pass',k)}}catch(e){}
+}
+const paid=()=>Math.max(until,store.get('bought',0))*1000>Date.now(),low=a=>TB.isEvm(a)?a.toLowerCase():a;
+const isTrap=a=>!!(feed&&feed.traps.some(x=>x.t===low(a)))||low(a)===DEMO,left=()=>Math.max(0,FREE-used().length),may=a=>paid()||isTrap(a)||used().includes(low(a))||left()>0;
+const DEMO='0x73e14cdf05f024258cb287a98dc94de3e289ffff';
+const view=k=>['idle','steps','lock','out'].forEach(x=>$(x).hidden=x!==k);
+const STEPS=['net','owner','launch'];let ok={};
+function drawSteps(){$('steps').replaceChildren(...STEPS.map(k=>{const li=el('li');li.style.setProperty('--c',k in ok?C.g:C.n);li.append(el('i'),el('b',T('s'+k)+(ok[k]?': '+ok[k]:'')));return li}))}
 
 function show(){
   const x=last;if(!x)return;const launch=x.rows.some(r=>r[0]==='r'&&['bundle','farm','sold'].includes(r[1])),warn=x.rows.some(r=>r[0]==='y');
@@ -127,17 +149,22 @@ function show(){
   $('vt').textContent=T(x.v.toUpperCase());$('vp').textContent=T(x.v==='r'?(launch?'Rl':'Rc'):x.v==='y'?(warn?'Yh':'Yn'):'Gt');
   $('meta').textContent=(x.name?x.name+' · ':'')+x.chain+' · '+x.addr;
   $('rows').replaceChildren(...x.rows.map(([c,k,t,p])=>{const li=el('li');li.style.setProperty('--c',C[c]);li.append(el('i'),el('b',T0('k')[k]),el('span',t.map(z=>fill(T0('v')[z],p)).join(', ')));return li}));
-  $('idle').hidden=true;$('out').hidden=false;
+  view('out');
 }
 async function go(raw){
   const id=++run;let a=TB.isEvm(raw.trim())||TB.isSol(raw.trim())?raw.trim():'';
   if(!a&&raw.trim()){$('go').disabled=true;a=await TB.resolve(raw);$('go').disabled=false;if(id!==run)return}
   if(!a){hint(raw.trim()?'bad':'empty');$('a').focus();return}
-  $('go').disabled=true;$('go').textContent=T('wait');hint('usually');$('a').blur();
-  let x=null;try{x=await TB.check(a,(feed||await loadFeed()||{}).traps)}catch(e){}
+  $('go').disabled=true;$('go').textContent=T('wait');$('a').blur();if(!feed)await loadFeed();await boot;if(id!==run)return;
+  if(!may(a)){$('go').disabled=false;$('go').textContent=T('go');last=null;hint('nets');view('lock');return}
+  ok={};drawSteps();view('steps');hint('usually');
+  const t0=Date.now(),clock=setInterval(()=>{if(id===run)$('hint').textContent=T('usually')+' · '+Math.round((Date.now()-t0)/1000)+' '+T('sec')},1000);
+  let x=null;try{x=await TB.check(a,(feed||{}).traps,(k,name)=>{if(id===run){ok[k]=name||'';drawSteps()}})}catch(e){}
+  clearInterval(clock);
   if(id!==run)return;
   $('go').disabled=false;$('go').textContent=T('go');cur=a;
-  if(!x||!x.found){last=null;$('out').hidden=true;$('idle').hidden=false;hint(x?'none':'down');return}
+  if(!x||!x.found){last=null;view('idle');hint(x?'none':'down');return}
+  if(!paid()&&!isTrap(a)&&!used().includes(low(a)))save([...used(),low(a)]);
   last=x;hint('done');show();buzz(x.v);
   store.set('mine',[{a,n:x.name,c:x.chain,v:x.v,t:Math.round(Date.now()/1000)},...store.get('mine',[]).filter(z=>z.a.toLowerCase()!==a.toLowerCase())].slice(0,30));
 }
@@ -150,7 +177,7 @@ function drawFeed(){
 function drawMine(){const m=store.get('mine',[]);$('minen').textContent=T(m.length?'minen':'nomine');$('clear').hidden=!m.length;$('mine').replaceChildren(...m.map(z=>item(C[z.v]||C.n,z.n||short(z.a),ago(z.t),z.c+' · '+short(z.a),z.a)))}
 function drawPlans(){
   const S=(links&&links.plans)||{w:[7,75],m:[30,250],g:[30,500]},P=(h,p,b,f)=>{const d=el('div',null,'plan');d.append(el('h3',h),el('p',p));if(b){const z=el('button',b,'go');z.addEventListener('click',f);d.append(z)}return d};
-  const buy=k=>()=>{const u=links&&links[k];if(inTg&&u&&tg.openInvoice)tg.openInvoice(u,s=>{if(s==='paid'){$('paid').textContent=T('paid');$('paid').hidden=false;buzz('g')}});else open('sub')};
+  const buy=k=>()=>{const u=links&&links[k];if(inTg&&u&&tg.openInvoice)tg.openInvoice(u,s=>{if(s==='paid'){store.set('bought',Date.now()/1000+S[k][0]*86400);hint(hintKey);$('paid').textContent=T('paid');$('paid').hidden=false;buzz('g')}});else open('sub')};
   $('plans').replaceChildren(P(T('free'),T('freet'),T('trial'),()=>open('trial')),P(T('d',{n:S.w[0]}),T('p7'),T('buy',{s:S.w[1]}),buy('w')),P(T('d',{n:S.m[0]}),T('p30'),T('buy',{s:S.m[1]}),buy('m')),P(T('group',{n:S.g[0]})+' · '+S.g[1]+' ⭐',T('pg'),T('add'),()=>open('add',1)));
 }
 async function pick(i){
@@ -167,12 +194,14 @@ function words(){
 }
 $('lang').addEventListener('click',()=>{L=LANGS[(LANGS.indexOf(L)+1)%3];store.set('lang',L);words()});
 $('f').addEventListener('submit',e=>{e.preventDefault();go($('a').value)});
-$('demo').addEventListener('click',async()=>{const f=feed||await loadFeed(),a=f&&f.traps[0]?f.traps[0].t:'0x73e14cdf05f024258cb287a98dc94de3e289ffff';$('a').value=a;go(a)});
+$('demo').addEventListener('click',async()=>{const f=feed||await loadFeed(),a=f&&f.traps[0]?f.traps[0].t:DEMO;$('a').value=a;go(a)});
 $('again').addEventListener('click',()=>{$('a').value=cur;scrollTo(0,0);go(cur)});
 $('watch').addEventListener('click',()=>open('w_'+cur));
 $('share').addEventListener('click',()=>{const t=T('sharet',{v:{r:'🔴',y:'🟡',g:'🟢'}[last.v]+' '+T(last.v.toUpperCase()),a:last.name||short(cur)}),u='https://t.me/share/url?url='+encodeURIComponent(BOT+'?start=s_'+cur)+'&text='+encodeURIComponent(t);if(inTg)tg.openTelegramLink(u);else window.open(u,'_blank','noopener')});
+$('lsub').addEventListener('click',()=>pick(3));$('ltrial').addEventListener('click',()=>open('trial'));
 $('clear').addEventListener('click',()=>{store.set('mine',[]);drawMine()});
-words();pick(0);loadFeed();fetch('links.json').then(r=>r.ok?r.json():null).then(j=>{links=j;if(tab===3)drawPlans()}).catch(()=>{});
+const boot=fetch('links.json').then(r=>r.ok?r.json():null).then(async j=>{links=j;if(tab===3)drawPlans();await pass(j&&j.key)}).catch(()=>{}).then(()=>{ready=true;hint(hintKey)});
+words();pick(0);loadFeed();
 const s=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||q.get('t')||'';
 if(s==='traps')pick(1);else if(TB.isEvm(s)||TB.isSol(s)){$('a').value=s;go(s)}
 }
