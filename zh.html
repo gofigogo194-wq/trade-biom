@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TRADE BIOM：Telegram 代币陷阱检测机器人</title>
-<meta name="description" content="把代币地址发给 Telegram 机器人，看看谁最先买入：发射捆绑、开发者砸盘和貔貅。支持 BNB Chain、Solana、Ethereum、Base。每天免费检查。">
+<meta name="description" content="Telegram 机器人：检查代币的发射捆绑、开发者砸盘和貔貅，检查钱包的危险授权，对照诈骗网站名单检查链接。每天免费。">
 <link rel="canonical" href="https://gofigogo194-wq.github.io/trade-biom/zh.html">
 <link rel="alternate" hreflang="en" href="https://gofigogo194-wq.github.io/trade-biom/">
 <link rel="alternate" hreflang="zh-Hans" href="https://gofigogo194-wq.github.io/trade-biom/zh.html">
@@ -102,6 +102,16 @@ form:focus-within{box-shadow:0 0 0 3px var(--ink)}input:focus{outline:0}
 .cols li{padding:10px 0;border-top:1px solid var(--line)}
 .cols li:first-child{border:0}
 
+.anti{background:var(--ink);color:#fff}
+.anti .in{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:48px clamp(32px,7vw,112px);align-items:center}
+.anti .lead{color:#c6cad3;margin-top:22px;max-width:50ch}
+.anti dl{display:grid;gap:26px;margin-top:36px}
+.anti dt{font-weight:800;font-stretch:108%;font-size:clamp(22px,2.300vw,30px);line-height:1.15;letter-spacing:-.015em;color:var(--gold)}
+.anti dd{margin-top:6px;color:#e3e5ea;max-width:52ch}
+.anti .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.anti .btn{background:var(--gold);color:var(--ink)}.anti .btn.alt{background:#fff}
+.anti :focus-visible{outline-color:var(--gold)}
+.anti .phone{color:var(--ink)}.anti .msg.bot code{font:500 14px Mono,monospace;overflow-wrap:anywhere}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
 .plans>div{padding:26px 24px 8px 0}
 .plans>div+div{border-left:1px solid var(--line);padding-left:24px}
@@ -144,7 +154,7 @@ footer a{padding-block:4px}
 @media(max-width:900px){
  nav{display:none}
  .live .in{grid-template-columns:minmax(0,1fr)}
- .top,.find .in,.read .in,.cols,.faq .in{grid-template-columns:minmax(0,1fr)}
+ .top,.find .in,.read .in,.anti .in,.cols,.faq .in{grid-template-columns:minmax(0,1fr)}
  .cols .big{grid-row:auto}
  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
  .plans>div{padding-bottom:26px}
@@ -158,7 +168,7 @@ footer a{padding-block:4px}
  input{min-height:50px;flex:none;width:100%}
  .phone{padding:14px;border-radius:26px}
  .bar{padding-inline:18px}
- .end .btn{width:100%}
+ .end .btn,.anti .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -168,7 +178,7 @@ footer a{padding-block:4px}
  <div class="in">
   <header>
    <a class="brand" href="./"><img src="logo.svg" alt="" width="38" height="38">TRADE BIOM</a>
-   <nav aria-label="主菜单"><a href="#verdict">结果怎么看</a><a href="#live">已发现的陷阱</a><a href="#checks">检查内容</a><a href="#pricing">价格</a><a href="#faq">常见问题</a></nav>
+   <nav aria-label="主菜单"><a href="#antivirus">防诈骗</a><a href="#live">已发现的陷阱</a><a href="#checks">检查内容</a><a href="#pricing">价格</a><a href="#faq">常见问题</a></nav>
    <div class="lang"><a href="./" hreflang="en">EN</a><a href="ru.html" hreflang="ru">RU</a></div>
    <a class="btn" href="https://t.me/TRADE_BIOMBOT?start=site">打开机器人</a>
   </header>
@@ -209,8 +219,8 @@ footer a{padding-block:4px}
 <section class="band live" id="live">
  <div class="in">
   <div><h2>12 月 26 日以来实时发现</h2>
-   <div class="nums"><div><b id="n1">5</b><span>个发射捆绑被标记</span></div><div><b id="n2">2</b><span>个已经砸盘</span></div></div></div>
-  <div><ul class="last" id="last"><li><a href="zh/t/0x73e14cdf05f024258cb287a98dc94de3e289ffff.html"><b>0x73e1…ffff</b><em class="">仍在持有</em><span>3 个钱包在发射区块买入 10 BNB</span></a></li><li><a href="zh/t/0xb60b39f1e3444984bbf9d2ad8dac3d55f25affff.html"><b>0xb60b…ffff</b><em class="d">已砸盘</em><span>3 个钱包在发射区块买入 10 BNB</span></a></li><li><a href="zh/t/0xd605a3ee28c62ad5aad5792a6df7eee0b822ffff.html"><b>0xd605…ffff</b><em class="">仍在持有</em><span>3 个钱包在发射区块买入 9.5 BNB</span></a></li><li><a href="zh/t/0xa084a7230a5c8f6078738a570abcadb453efffff.html"><b>0xa084…ffff</b><em class="">仍在持有</em><span>30 个钱包在发射区块买入 5.2 BNB</span></a></li><li><a href="zh/t/0xd48d5af09f406b0f206c90e5013309ba02c4ffff.html"><b>0xd48d…ffff</b><em class="d">已砸盘</em><span>30 个钱包在发射区块买入 5.2 BNB</span></a></li></ul><a class="more" href="zh/traps.html">查看所有陷阱</a></div>
+   <div class="nums"><div><b id="n1">8</b><span>个发射捆绑被标记</span></div><div><b id="n2">8</b><span>个已经砸盘</span></div></div></div>
+  <div><ul class="last" id="last"><li><a href="zh/t/0xf2459e8563d8c52c7686c62fd9c1e2ae1ec1ffff.html"><b>币安人</b><em class="d">已砸盘</em><span>30 个钱包在发射区块买入 5.1 BNB</span></a></li><li><a href="zh/t/0x191dc778d19ceb9b756ba8309297a7fb667affff.html"><b>币安人</b><em class="d">已砸盘</em><span>30 个钱包在发射区块买入 5.1 BNB</span></a></li><li><a href="zh/t/0x359455e5bf5eabdc3873872c34ad7350f953ffff.html"><b>币安人</b><em class="d">已砸盘</em><span>30 个钱包在发射区块买入 5.2 BNB</span></a></li><li><a href="zh/t/0x73e14cdf05f024258cb287a98dc94de3e289ffff.html"><b>HELP</b><em class="d">已砸盘</em><span>3 个钱包在发射区块买入 10 BNB</span></a></li><li><a href="zh/t/0xb60b39f1e3444984bbf9d2ad8dac3d55f25affff.html"><b>HELP</b><em class="d">已砸盘</em><span>3 个钱包在发射区块买入 10 BNB</span></a></li></ul><a class="more" href="zh/traps.html">查看所有陷阱</a></div>
  </div>
 </section>
 
@@ -252,12 +262,39 @@ footer a{padding-block:4px}
  </div>
 </section>
 
+<section class="band anti" id="antivirus">
+ <div class="in">
+  <div>
+   <h2>同一个聊天里的加密货币杀毒助手</h2>
+   <p class="lead">钱包被盗往往始于一次签名或一个假链接。点击之前，先把可疑内容发给机器人。</p>
+   <dl>
+    <div><dt>检查你的钱包</dt><dd>发送 BNB Chain 上的公开地址。机器人会列出谁能动用你的代币、涉及多少钱，并给出撤销授权的链接。</dd></div>
+    <div><dt>检查链接或机器人</dt><dd>发送链接、@用户名，或转发整条消息。机器人会对照 48 万多个已知诈骗网站。</dd></div>
+    <div><dt>守护你的钱包</dt><dd>出现新的危险授权、代币被别人转走，或记录里被植入相似地址时，机器人会通知你。</dd></div>
+   </dl>
+   <div class="row"><a class="btn" href="https://t.me/TRADE_BIOMBOT?start=wallet">检查钱包</a><a class="btn alt" href="https://t.me/TRADE_BIOMBOT?start=link">检查链接</a></div>
+  </div>
+  <div class="phone">
+   <div class="msg me">safeguardbot.pages.dev</div>
+   <div class="msg bot">
+    <div class="ver"><i class="dot"></i>诈骗：不要打开</div>
+    <div><code>safeguardbot.pages.dev</code> 在诈骗网站数据库中</div>
+    <div>不要打开，不要连接钱包，不要输入 Telegram 验证码或助记词。</div>
+   </div>
+   <div class="msg bot">
+    <div class="ver" style="color:#9a6200"><i class="dot" style="color:#f5b400"></i>有人植入了假地址</div>
+    <div><code>0xba0a…f015</code> 模仿你转过账的地址。不要从转账记录里复制地址。</div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="pricing">
  <div class="in">
   <div class="head"><h2>每天免费，需要时无限次</h2><p>在 Telegram 里用星星支付，不需要银行卡，也不需要转加密货币。</p></div>
   <div class="plans">
-   <div><h3>免费</h3><b>0</b><p>私聊每天 2 次，群里每天 30 次。</p></div>
-   <div><h3>7 天</h3><b>75 <small>星星</small></b><p>无限次检查，比频道更早的私聊陷阱提醒，砸盘提醒。</p></div>
+   <div><h3>免费</h3><b>0</b><p>每天 2 次代币检查，群里 30 次。每天 3 次钱包检查和 30 次链接检查。</p></div>
+   <div><h3>7 天</h3><b>75 <small>星星</small></b><p>无限次检查、钱包守护、比频道更早的私聊陷阱提醒、砸盘提醒。</p></div>
    <div><h3>30 天</h3><b>250 <small>星星</small></b><p>内容和 7 天一样，每天的价格更低。</p></div>
    <div><h3>群组 30 天</h3><b>500 <small>星星</small></b><p>群里发的每个地址都无限次检查。</p></div>
   </div>
@@ -269,7 +306,7 @@ footer a{padding-block:4px}
  <div class="in">
   <h2>常见问题</h2>
   <div>
-   <details open><summary>需要连接钱包吗？</summary><p>不需要。机器人不会要求连接钱包、私钥或助记词，也不会替你交易。它只需要代币的公开地址。</p></details>
+   <details open><summary>需要连接钱包吗？</summary><p>不需要。机器人不会要求连接钱包、私钥或助记词，也不会替你交易。它只需要代币或钱包的公开地址。</p></details>
    <details><summary>可以在群里用吗？</summary><p>可以。把机器人加到群里并设为管理员，不需要额外权限，这样它才能看到消息。之后它会对每个代币地址回复红、黄或绿的结论。</p></details>
    <details><summary>什么是砸盘提醒？</summary><p>发送 /watch 加代币地址。对于 four.meme 和 Flap 的发射，开发者或发射区块钱包一开始卖出，机器人就会通知你。对于其他网络的代币，它会盯住池子，流动性撤走或价格腰斩时通知你。</p></details>
    <details><summary>有应用吗？</summary><p>有，在 Telegram 里直接打开。在机器人聊天里点“Check”，或者看看<a href="app.html?l=zh">浏览器版</a>，里面能看到已知陷阱。在 Telegram 里它可以检查任意代币、解释风险，并保存你看过的代币。</p></details>

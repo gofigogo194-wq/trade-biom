@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TRADE BIOM: Rug &amp; Scam Token Checker for Telegram</title>
-<meta name="description" content="Send a token address to the Telegram bot and see who bought first: launch bundles, creator dumps and honeypots. BNB Chain, Solana, Ethereum, Base. Free daily checks.">
+<meta name="description" content="Telegram bot that checks tokens for launch bundles, creator dumps and honeypots, wallets for dangerous approvals, and links against a list of scam sites. Free daily checks.">
 <link rel="canonical" href="https://gofigogo194-wq.github.io/trade-biom/">
 <link rel="alternate" hreflang="en" href="https://gofigogo194-wq.github.io/trade-biom/">
 <link rel="alternate" hreflang="zh-Hans" href="https://gofigogo194-wq.github.io/trade-biom/zh.html">
@@ -102,6 +102,16 @@ form:focus-within{box-shadow:0 0 0 3px var(--ink)}input:focus{outline:0}
 .cols li{padding:10px 0;border-top:1px solid var(--line)}
 .cols li:first-child{border:0}
 
+.anti{background:var(--ink);color:#fff}
+.anti .in{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr);gap:48px clamp(32px,7vw,112px);align-items:center}
+.anti .lead{color:#c6cad3;margin-top:22px;max-width:50ch}
+.anti dl{display:grid;gap:26px;margin-top:36px}
+.anti dt{font-weight:800;font-stretch:108%;font-size:clamp(22px,2.300vw,30px);line-height:1.15;letter-spacing:-.015em;color:var(--gold)}
+.anti dd{margin-top:6px;color:#e3e5ea;max-width:52ch}
+.anti .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.anti .btn{background:var(--gold);color:var(--ink)}.anti .btn.alt{background:#fff}
+.anti :focus-visible{outline-color:var(--gold)}
+.anti .phone{color:var(--ink)}.anti .msg.bot code{font:500 14px Mono,monospace;overflow-wrap:anywhere}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
 .plans>div{padding:26px 24px 8px 0}
 .plans>div+div{border-left:1px solid var(--line);padding-left:24px}
@@ -144,7 +154,7 @@ footer a{padding-block:4px}
 @media(max-width:900px){
  nav{display:none}
  .live .in{grid-template-columns:minmax(0,1fr)}
- .top,.find .in,.read .in,.cols,.faq .in{grid-template-columns:minmax(0,1fr)}
+ .top,.find .in,.read .in,.anti .in,.cols,.faq .in{grid-template-columns:minmax(0,1fr)}
  .cols .big{grid-row:auto}
  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
  .plans>div{padding-bottom:26px}
@@ -158,7 +168,7 @@ footer a{padding-block:4px}
  input{min-height:50px;flex:none;width:100%}
  .phone{padding:14px;border-radius:26px}
  .bar{padding-inline:18px}
- .end .btn{width:100%}
+ .end .btn,.anti .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -168,7 +178,7 @@ footer a{padding-block:4px}
  <div class="in">
   <header>
    <a class="brand" href="./"><img src="logo.svg" alt="" width="38" height="38">TRADE BIOM</a>
-   <nav aria-label="Main"><a href="#verdict">How it reads</a><a href="#live">Traps found</a><a href="#checks">What it checks</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+   <nav aria-label="Main"><a href="#antivirus">Antivirus</a><a href="#live">Traps found</a><a href="#checks">What it checks</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
    <div class="lang"><a href="zh.html" hreflang="zh-Hans">中文</a><a href="ru.html" hreflang="ru">RU</a></div>
    <a class="btn" href="https://t.me/TRADE_BIOMBOT?start=site">Open the bot</a>
   </header>
@@ -209,8 +219,8 @@ footer a{padding-block:4px}
 <section class="band live" id="live">
  <div class="in">
   <div><h2>Caught live since 26 December</h2>
-   <div class="nums"><div><b id="n1">5</b><span>launch bundles flagged</span></div><div><b id="n2">2</b><span>already dumped</span></div></div></div>
-  <div><ul class="last" id="last"><li><a href="t/0x73e14cdf05f024258cb287a98dc94de3e289ffff.html"><b>0x73e1…ffff</b><em class="">still holding</em><span>3 wallets bought 10 BNB in the launch block</span></a></li><li><a href="t/0xb60b39f1e3444984bbf9d2ad8dac3d55f25affff.html"><b>0xb60b…ffff</b><em class="d">dumped</em><span>3 wallets bought 10 BNB in the launch block</span></a></li><li><a href="t/0xd605a3ee28c62ad5aad5792a6df7eee0b822ffff.html"><b>0xd605…ffff</b><em class="">still holding</em><span>3 wallets bought 9.5 BNB in the launch block</span></a></li><li><a href="t/0xa084a7230a5c8f6078738a570abcadb453efffff.html"><b>0xa084…ffff</b><em class="">still holding</em><span>30 wallets bought 5.2 BNB in the launch block</span></a></li><li><a href="t/0xd48d5af09f406b0f206c90e5013309ba02c4ffff.html"><b>0xd48d…ffff</b><em class="d">dumped</em><span>30 wallets bought 5.2 BNB in the launch block</span></a></li></ul><a class="more" href="traps.html">See every trap</a></div>
+   <div class="nums"><div><b id="n1">8</b><span>launch bundles flagged</span></div><div><b id="n2">8</b><span>already dumped</span></div></div></div>
+  <div><ul class="last" id="last"><li><a href="t/0xf2459e8563d8c52c7686c62fd9c1e2ae1ec1ffff.html"><b>币安人</b><em class="d">dumped</em><span>30 wallets bought 5.1 BNB in the launch block</span></a></li><li><a href="t/0x191dc778d19ceb9b756ba8309297a7fb667affff.html"><b>币安人</b><em class="d">dumped</em><span>30 wallets bought 5.1 BNB in the launch block</span></a></li><li><a href="t/0x359455e5bf5eabdc3873872c34ad7350f953ffff.html"><b>币安人</b><em class="d">dumped</em><span>30 wallets bought 5.2 BNB in the launch block</span></a></li><li><a href="t/0x73e14cdf05f024258cb287a98dc94de3e289ffff.html"><b>HELP</b><em class="d">dumped</em><span>3 wallets bought 10 BNB in the launch block</span></a></li><li><a href="t/0xb60b39f1e3444984bbf9d2ad8dac3d55f25affff.html"><b>HELP</b><em class="d">dumped</em><span>3 wallets bought 10 BNB in the launch block</span></a></li></ul><a class="more" href="traps.html">See every trap</a></div>
  </div>
 </section>
 
@@ -252,12 +262,39 @@ footer a{padding-block:4px}
  </div>
 </section>
 
+<section class="band anti" id="antivirus">
+ <div class="in">
+  <div>
+   <h2>A crypto antivirus in the same chat</h2>
+   <p class="lead">Wallets are often emptied through one signature or a fake link. Send the bot what worries you before you press anything.</p>
+   <dl>
+    <div><dt>Check your wallet</dt><dd>Send its public address on BNB Chain. The bot lists who can spend your tokens, how much is exposed, and gives a link to revoke it.</dd></div>
+    <div><dt>Check a link or a bot</dt><dd>Send a link, a @name, or forward the whole message. The site is compared with a list of more than 480,000 known scam sites.</dd></div>
+    <div><dt>Guard your wallet</dt><dd>The bot messages you about a new dangerous approval, tokens moved by someone else, or a look-alike address planted in your history.</dd></div>
+   </dl>
+   <div class="row"><a class="btn" href="https://t.me/TRADE_BIOMBOT?start=wallet">Check a wallet</a><a class="btn alt" href="https://t.me/TRADE_BIOMBOT?start=link">Check a link</a></div>
+  </div>
+  <div class="phone">
+   <div class="msg me">safeguardbot.pages.dev</div>
+   <div class="msg bot">
+    <div class="ver"><i class="dot"></i>SCAM: do not open</div>
+    <div><code>safeguardbot.pages.dev</code> is in the database of scam sites</div>
+    <div>Do not open it, do not connect a wallet, do not enter a Telegram code or a seed phrase.</div>
+   </div>
+   <div class="msg bot">
+    <div class="ver" style="color:#9a6200"><i class="dot" style="color:#f5b400"></i>Someone planted a fake address</div>
+    <div><code>0xba0a…f015</code> imitates an address you sent money to. Do not copy addresses from your transfer history.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="pricing">
  <div class="in">
   <div class="head"><h2>Free every day, unlimited when you need it</h2><p>Paid inside Telegram with Stars. No card and no crypto transfer.</p></div>
   <div class="plans">
-   <div><h3>Free</h3><b>0</b><p>2 checks a day in private chat, 30 a day in a group.</p></div>
-   <div><h3>7 days</h3><b>75 <small>Stars</small></b><p>Unlimited checks, private trap alerts before the channel, dump alerts.</p></div>
+   <div><h3>Free</h3><b>0</b><p>2 token checks a day, 30 in a group. 3 wallet checks and 30 link checks a day.</p></div>
+   <div><h3>7 days</h3><b>75 <small>Stars</small></b><p>Unlimited checks, wallet guard, private trap alerts before the channel, dump alerts.</p></div>
    <div><h3>30 days</h3><b>250 <small>Stars</small></b><p>The same as the week, at a lower price per day.</p></div>
    <div><h3>Group, 30 days</h3><b>500 <small>Stars</small></b><p>Unlimited checks of every address posted in your chat.</p></div>
   </div>
@@ -269,7 +306,7 @@ footer a{padding-block:4px}
  <div class="in">
   <h2>Questions</h2>
   <div>
-   <details open><summary>Do I have to connect a wallet?</summary><p>No. The bot never asks for a wallet connection, a private key or a seed phrase, and it never trades for you. It only needs the public address of the token.</p></details>
+   <details open><summary>Do I have to connect a wallet?</summary><p>No. The bot never asks for a wallet connection, a private key or a seed phrase, and it never trades for you. It only needs the public address of the token or the wallet.</p></details>
    <details><summary>Can I use it in my group?</summary><p>Yes. Add the bot to the chat and make it an admin, with no extra rights, so it can see the messages. It then answers every token address with a red, yellow or green verdict.</p></details>
    <details><summary>What are dump alerts?</summary><p>Send /watch and a token address. For four.meme and Flap launches the bot messages you when the creator or a launch-block wallet starts selling. For tokens on other networks it watches the pool and messages you when liquidity leaves or the price halves.</p></details>
    <details><summary>Is there an app?</summary><p>Yes, it opens inside Telegram. Press “Check” in the bot chat, or look at <a href="app.html">the browser version</a>, which shows known traps. Inside Telegram it checks any token, explains the risk and keeps the list of tokens you looked at.</p></details>
