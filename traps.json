@@ -1,8 +1,8 @@
 {
- "updated": 1798325101,
+ "updated": 1798338576,
  "stats": {
   "flagged": 8,
-  "dumped": 7,
+  "dumped": 8,
   "median": 53,
   "bnb": 55.3
  },
@@ -16,7 +16,10 @@
    "bnb": 5.1,
    "name": "币安人",
    "gone": 0,
-   "creator": "0x213d0f5c490d568e6c58ae3cc7bb0edfa339240e"
+   "creator": "0x213d0f5c490d568e6c58ae3cc7bb0edfa339240e",
+   "dumped": 1,
+   "out": 10.1,
+   "min": 629
   },
   {
    "t": "0x191dc778d19ceb9b756ba8309297a7fb667affff",
