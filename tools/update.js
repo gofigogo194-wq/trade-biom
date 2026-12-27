@@ -68,7 +68,7 @@ function page(t,L){
   const w=W[L],r=w.rows,root=w.home,sol=!t.t.startsWith('0x');
   const R=[[r.token,`<code>${esc(t.t)}</code>`],t.name&&[r.name,esc(t.name)],[r.net,esc(t.net)],[r.at,when(t.at)],t.w&&[r.w,t.w],t.w&&[r.bnb,t.bnb+' BNB'],!t.w&&t.why&&L==='en'&&['Reason',esc(t.why)],t.out&&[r.out,t.out+' BNB'],t.min&&[r.min,t.min+' '+w.mins],t.gone>0&&[r.gone,Math.round(t.gone*100)+w.pct],t.creator&&[r.creator,`<code>${esc(t.creator)}</code>`]].filter(Boolean);
   return shell(L,root,{title:w.title(t),desc:w.desc(t),url:{en:'t/'+t.t+'.html',zh:'zh/t/'+t.t+'.html'},main:`
-<p class="tag">${L==='zh'?'红色：不要买':'Red: do not buy'}</p><h1>${esc(w.h(t))}</h1>
+<p class="tag">${L==='zh'?'红色：发现陷阱特征':'Red: trap signs found'}</p><h1>${esc(w.h(t))}</h1>
 <dl>${R.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
 <h2>${w.what}</h2><p>${esc(w.body(t))}</p>
 <p class="row"><a class="btn" href="https://t.me/TRADE_BIOMBOT?start=site">${w.cta}</a><a href="https://t.me/${CH}/${t.post}">${w.see}</a><a href="https://dexscreener.com/search?q=${esc(t.t)}" rel="nofollow">${w.chart}</a><a href="${root}${L==='zh'?'zh/':''}traps.html">${w.all}</a></p>
@@ -90,6 +90,6 @@ const write=(f,s)=>{const p=path.join(ROOT,f);fs.mkdirSync(path.dirname(p),{recu
   for(const L of['en','zh'])for(const t of ts)write(W[L].dir+t.t+'.html',page(t,L));
   write('traps.html',list(ts,stats,'en'));write('zh/traps.html',list(ts,stats,'zh'));
   const day=s=>new Date(s*1000).toISOString().slice(0,10);
-  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['','zh.html','ru.html','traps.html','zh/traps.html',...ts.flatMap(t=>['t/'+t.t+'.html','zh/t/'+t.t+'.html'])].map(u=>`<url><loc>${SITE}${u}</loc></url>`).join('\n')+'\n</urlset>\n');
+  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+['','zh.html','ru.html','terms.html','privacy.html','terms-ru.html','privacy-ru.html','traps.html','zh/traps.html',...ts.flatMap(t=>['t/'+t.t+'.html','zh/t/'+t.t+'.html'])].map(u=>`<url><loc>${SITE}${u}</loc></url>`).join('\n')+'\n</urlset>\n');
   console.log(JSON.stringify(stats));
 })().catch(e=>{console.error(e);process.exit(1)});
