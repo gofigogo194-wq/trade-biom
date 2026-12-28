@@ -1,12 +1,33 @@
 {
- "updated": 1798444747,
+ "updated": 1798490655,
  "stats": {
-  "flagged": 16,
-  "dumped": 15,
+  "flagged": 18,
+  "dumped": 17,
   "median": 53,
-  "bnb": 106.8
+  "bnb": 122.1
  },
  "traps": [
+  {
+   "t": "0x0bf1a540623e91e3e193ed222f930d3fb960ffff",
+   "at": 1798451435,
+   "post": 37,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "name": "币安不丹心"
+  },
+  {
+   "t": "0x685aa93104ffe4613bd7160b237bb0187558ffff",
+   "at": 1798445041,
+   "post": 34,
+   "net": "BNB Chain",
+   "w": 3,
+   "bnb": 10,
+   "dumped": 1,
+   "out": 14.9,
+   "min": 4,
+   "name": "CAS20"
+  },
   {
    "t": "0xddf2444a368581fba74c27507c29f740e4d2ffff",
    "at": 1798443761,
@@ -28,7 +49,10 @@
    "bnb": 5.2,
    "name": "币安不丹心",
    "gone": 0,
-   "creator": "0x74b9904ae57955a4247b82a1b3daf6e554cd416f"
+   "creator": "0x74b9904ae57955a4247b82a1b3daf6e554cd416f",
+   "dumped": 1,
+   "out": 9.2,
+   "min": 161
   },
   {
    "t": "0x84cd174645d7a90116cf46aa97af33c36889ffff",
