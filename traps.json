@@ -1,12 +1,49 @@
 {
- "updated": 1798419443,
+ "updated": 1798444747,
  "stats": {
-  "flagged": 13,
-  "dumped": 12,
-  "median": 5,
-  "bnb": 86.4
+  "flagged": 16,
+  "dumped": 15,
+  "median": 53,
+  "bnb": 106.8
  },
  "traps": [
+  {
+   "t": "0xddf2444a368581fba74c27507c29f740e4d2ffff",
+   "at": 1798443761,
+   "post": 32,
+   "net": "BNB Chain",
+   "w": 3,
+   "bnb": 10,
+   "dumped": 1,
+   "out": 17.3,
+   "min": 8,
+   "name": "Max"
+  },
+  {
+   "t": "0xe03f75be314e196cd27b361f4f4d59d9f78cffff",
+   "at": 1798440533,
+   "post": 31,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "name": "币安不丹心",
+   "gone": 0,
+   "creator": "0x74b9904ae57955a4247b82a1b3daf6e554cd416f"
+  },
+  {
+   "t": "0x84cd174645d7a90116cf46aa97af33c36889ffff",
+   "at": 1798429337,
+   "post": 29,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "dumped": 1,
+   "out": 8.5,
+   "min": 181,
+   "name": "不丹币安",
+   "gone": 1,
+   "creator": "0x9f27d0f84d33512d6683f053049e1a9343379306"
+  },
   {
    "t": "0xa3b749b791a8e2558ba67b430df473b23942ffff",
    "at": 1798382746,
@@ -15,8 +52,11 @@
    "w": 30,
    "bnb": 5.1,
    "name": "₿",
-   "gone": 0,
-   "creator": "0xdad0fc022edd48b2ba6064f4273097722b0bd5c7"
+   "gone": 1,
+   "creator": "0xdad0fc022edd48b2ba6064f4273097722b0bd5c7",
+   "dumped": 1,
+   "out": 10.2,
+   "min": 755
   },
   {
    "t": "0x315510c295c6ce57f7ff022d2caf5329a01effff",
