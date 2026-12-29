@@ -1,12 +1,21 @@
 {
- "updated": 1798490655,
+ "updated": 1798514275,
  "stats": {
-  "flagged": 18,
-  "dumped": 17,
+  "flagged": 19,
+  "dumped": 18,
   "median": 53,
-  "bnb": 122.1
+  "bnb": 127.3
  },
  "traps": [
+  {
+   "t": "0xd4f827bc7eb78df568552d1f5b3198caffffffff",
+   "at": 1798510547,
+   "post": 40,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "name": "不丹币安"
+  },
   {
    "t": "0x0bf1a540623e91e3e193ed222f930d3fb960ffff",
    "at": 1798451435,
@@ -14,7 +23,12 @@
    "net": "BNB Chain",
    "w": 30,
    "bnb": 5.3,
-   "name": "币安不丹心"
+   "name": "币安不丹心",
+   "dumped": 1,
+   "out": 11.5,
+   "min": 737,
+   "gone": 1,
+   "creator": "0x6b3fb565596f48e74904a2ac9f552e94debde588"
   },
   {
    "t": "0x685aa93104ffe4613bd7160b237bb0187558ffff",
@@ -26,7 +40,9 @@
    "dumped": 1,
    "out": 14.9,
    "min": 4,
-   "name": "CAS20"
+   "name": "CAS20",
+   "gone": 1,
+   "creator": "0x0f40fe4ac82f18f8c90a3d8aa5fae95609ab1a5e"
   },
   {
    "t": "0xddf2444a368581fba74c27507c29f740e4d2ffff",
@@ -38,7 +54,9 @@
    "dumped": 1,
    "out": 17.3,
    "min": 8,
-   "name": "Max"
+   "name": "Max",
+   "gone": 1,
+   "creator": "0x0f40fe4ac82f18f8c90a3d8aa5fae95609ab1a5e"
   },
   {
    "t": "0xe03f75be314e196cd27b361f4f4d59d9f78cffff",
@@ -48,7 +66,7 @@
    "w": 30,
    "bnb": 5.2,
    "name": "币安不丹心",
-   "gone": 0,
+   "gone": 1,
    "creator": "0x74b9904ae57955a4247b82a1b3daf6e554cd416f",
    "dumped": 1,
    "out": 9.2,
