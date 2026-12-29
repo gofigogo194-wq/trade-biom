@@ -1,12 +1,62 @@
 {
- "updated": 1798514275,
+ "updated": 1798543362,
  "stats": {
-  "flagged": 19,
-  "dumped": 18,
-  "median": 53,
-  "bnb": 127.3
+  "flagged": 23,
+  "dumped": 21,
+  "median": 68,
+  "bnb": 148.2
  },
  "traps": [
+  {
+   "t": "0x75dfb983f2f7c055ca66e643497645200bdaffff",
+   "at": 1798539204,
+   "post": 47,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "name": "₿🔶",
+   "gone": 0,
+   "creator": "0x2d766d0a73fbe37878e0c906ba8bc3af5050a4fc"
+  },
+  {
+   "t": "0x0568f69036eeb1d28dc579df88b4c3d8f07effff",
+   "at": 1798526643,
+   "post": 45,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "name": "不丹人生",
+   "gone": 0,
+   "creator": "0xa27f8146730ab975f7d5921691af07de7c7fef7c"
+  },
+  {
+   "t": "0xea14fb868e7453ed96c6c923688c1c075af9ffff",
+   "at": 1798522597,
+   "post": 43,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "dumped": 1,
+   "out": 7.9,
+   "min": 217,
+   "name": "₿🔶",
+   "gone": 1,
+   "creator": "0x1f501453f0ffe868b4cdfa180a0d7acf63a4e99c"
+  },
+  {
+   "t": "0x524a28739c69794634102d274acdcfc35af2ffff",
+   "at": 1798522228,
+   "post": 41,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "dumped": 1,
+   "out": 6,
+   "min": 2,
+   "name": "₿🔶",
+   "gone": 1,
+   "creator": "0xcbbdf84719d6954c5b007536cde526abd1d77ac4"
+  },
   {
    "t": "0xd4f827bc7eb78df568552d1f5b3198caffffffff",
    "at": 1798510547,
@@ -14,7 +64,12 @@
    "net": "BNB Chain",
    "w": 30,
    "bnb": 5.2,
-   "name": "不丹币安"
+   "name": "不丹币安",
+   "dumped": 1,
+   "out": 8.7,
+   "min": 214,
+   "gone": 1,
+   "creator": "0xa1871e1c2f0e1363771558748bf4c2f44414cba8"
   },
   {
    "t": "0x0bf1a540623e91e3e193ed222f930d3fb960ffff",
