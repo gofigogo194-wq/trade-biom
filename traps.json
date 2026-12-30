@@ -1,5 +1,5 @@
 {
- "updated": 1798570783,
+ "updated": 1798590363,
  "stats": {
   "flagged": 25,
   "dumped": 24,
@@ -31,7 +31,9 @@
    "dumped": 1,
    "out": 5.8,
    "min": 1,
-   "name": "币安浪潮"
+   "name": "币安浪潮",
+   "gone": 1,
+   "creator": "0x62a5ef9d52b2909dbbf2fe348b3182bb836ebd45"
   },
   {
    "t": "0x75dfb983f2f7c055ca66e643497645200bdaffff",
