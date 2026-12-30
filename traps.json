@@ -1,9 +1,9 @@
 {
- "updated": 1798590363,
+ "updated": 1798614484,
  "stats": {
   "flagged": 25,
-  "dumped": 24,
-  "median": 53,
+  "dumped": 25,
+  "median": 68,
   "bnb": 157.9
  },
  "traps": [
@@ -43,8 +43,11 @@
    "w": 30,
    "bnb": 5.3,
    "name": "₿🔶",
-   "gone": 0,
-   "creator": "0x2d766d0a73fbe37878e0c906ba8bc3af5050a4fc"
+   "gone": 1,
+   "creator": "0x2d766d0a73fbe37878e0c906ba8bc3af5050a4fc",
+   "dumped": 1,
+   "out": 12.8,
+   "min": 1217
   },
   {
    "t": "0x0568f69036eeb1d28dc579df88b4c3d8f07effff",
