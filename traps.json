@@ -1,12 +1,26 @@
 {
- "updated": 1798614484,
+ "updated": 1798643367,
  "stats": {
-  "flagged": 25,
-  "dumped": 25,
-  "median": 68,
-  "bnb": 157.9
+  "flagged": 26,
+  "dumped": 26,
+  "median": 53,
+  "bnb": 164.3
  },
  "traps": [
+  {
+   "t": "0xe30d418a63959a2297502f6294b6cef133614444",
+   "at": 1798640966,
+   "post": 56,
+   "net": "BNB Chain",
+   "w": 3,
+   "bnb": 6.4,
+   "dumped": 1,
+   "out": 4.9,
+   "min": 1,
+   "name": "量子猴",
+   "gone": 1,
+   "creator": "0xa5fdaff31e8b7ce7357208a91fbdaed7ccc45228"
+  },
   {
    "t": "0x556ee774eabbfa172be475ee53eb851e9bc44444",
    "at": 1798566421,
