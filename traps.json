@@ -1,12 +1,26 @@
 {
- "updated": 1798643367,
+ "updated": 1798665966,
  "stats": {
-  "flagged": 26,
-  "dumped": 26,
+  "flagged": 27,
+  "dumped": 27,
   "median": 53,
-  "bnb": 164.3
+  "bnb": 169.7
  },
  "traps": [
+  {
+   "t": "0x20db7938fd56be7da404b44b9544664468174444",
+   "at": 1798649116,
+   "post": 57,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.4,
+   "dumped": 1,
+   "out": 5.7,
+   "min": 1,
+   "name": "币安2027",
+   "gone": 1,
+   "creator": "0x19899c4d663b2e15a9afcacf4ad3f124e465c91c"
+  },
   {
    "t": "0xe30d418a63959a2297502f6294b6cef133614444",
    "at": 1798640966,
