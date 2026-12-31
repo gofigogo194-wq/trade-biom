@@ -1,5 +1,5 @@
 {
- "updated": 1798737849,
+ "updated": 1798757349,
  "stats": {
   "flagged": 31,
   "dumped": 30,
@@ -40,7 +40,7 @@
    "w": 30,
    "bnb": 5.2,
    "name": "BINANCE 2027",
-   "gone": 0,
+   "gone": 1,
    "creator": "0x7c8db6915e7fa2b759ba6e7af8fa64159d49c3b7",
    "dumped": 1,
    "out": 8.6,
