@@ -1,12 +1,37 @@
 {
- "updated": 1798708497,
+ "updated": 1798737849,
  "stats": {
-  "flagged": 29,
-  "dumped": 28,
+  "flagged": 31,
+  "dumped": 30,
   "median": 53,
-  "bnb": 180.1
+  "bnb": 190.5
  },
  "traps": [
+  {
+   "t": "0x01299adfeb7a65a9fc0151ad61dfc9b82d6d4444",
+   "at": 1798728315,
+   "post": 64,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "name": "币安 2️⃣0️⃣2️⃣7️⃣",
+   "gone": 0,
+   "creator": "0x011ec7e79bbc582b44a9ca03b45ea07582e232be"
+  },
+  {
+   "t": "0x0101b6521e4df7727d090cf93982be36894c4444",
+   "at": 1798711468,
+   "post": 62,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.2,
+   "dumped": 1,
+   "out": 5.9,
+   "min": 1,
+   "name": "币安 2️⃣0️⃣2️⃣7️⃣",
+   "gone": 1,
+   "creator": "0x01c9caf88b662cde3039466d79be8463f27ba465"
+  },
   {
    "t": "0x9cb3aa65af5a31dc11e6a1fb2782585187a64444",
    "at": 1798694443,
@@ -16,7 +41,10 @@
    "bnb": 5.2,
    "name": "BINANCE 2027",
    "gone": 0,
-   "creator": "0x7c8db6915e7fa2b759ba6e7af8fa64159d49c3b7"
+   "creator": "0x7c8db6915e7fa2b759ba6e7af8fa64159d49c3b7",
+   "dumped": 1,
+   "out": 8.6,
+   "min": 257
   },
   {
    "t": "0xeaccf01c7ebe360b76ec68d77a10d21adb014444",
@@ -28,7 +56,9 @@
    "dumped": 1,
    "out": 7.8,
    "min": 150,
-   "name": "币安2027"
+   "name": "币安2027",
+   "gone": 1,
+   "creator": "0xc0ff21dd5bd5db03d0ddef34e6610da97405ab15"
   },
   {
    "t": "0x20db7938fd56be7da404b44b9544664468174444",
