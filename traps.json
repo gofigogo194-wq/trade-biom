@@ -1,12 +1,37 @@
 {
- "updated": 1798803909,
+ "updated": 1798830403,
  "stats": {
-  "flagged": 35,
-  "dumped": 33,
+  "flagged": 37,
+  "dumped": 36,
   "median": 68,
-  "bnb": 211.7
+  "bnb": 222.3
  },
  "traps": [
+  {
+   "t": "0x5c8ec4d5fef9228c53d3a8539fbda299e4b14444",
+   "at": 1798821201,
+   "post": 76,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "name": "BINANCE 2027",
+   "gone": 0,
+   "creator": "0xbbc7f93fc15d865f62eeeb6fe9389487e1c11c32"
+  },
+  {
+   "t": "0x00e5de47ca891ae8c32d45f2b098c1e561824444",
+   "at": 1798815898,
+   "post": 74,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "dumped": 1,
+   "out": 8.2,
+   "min": 64,
+   "name": "BINANCE 2027",
+   "gone": 1,
+   "creator": "0x62549089356b77f8a8e620353655bb7a9e85d4bb"
+  },
   {
    "t": "0x3a97ad1053ead008984bec3ceb5a66141c1effff",
    "at": 1798788247,
@@ -15,8 +40,11 @@
    "w": 30,
    "bnb": 5.3,
    "name": "不丹CZ",
-   "gone": 0,
-   "creator": "0x2ca08b89e2b391f8dfbe8fe5b4d6a88f4c4a7a8c"
+   "gone": 1,
+   "creator": "0x2ca08b89e2b391f8dfbe8fe5b4d6a88f4c4a7a8c",
+   "dumped": 1,
+   "out": 10.9,
+   "min": 685
   },
   {
    "t": "0x4bd5c7c9ee7b1408bb5d64b20e2a2e619191ffff",
@@ -40,8 +68,11 @@
    "w": 30,
    "bnb": 5.3,
    "name": "如7️⃣而至",
-   "gone": 0,
-   "creator": "0xdf4bf0ed7b20c1450919591f5f955fed6d2d0c10"
+   "gone": 1,
+   "creator": "0xdf4bf0ed7b20c1450919591f5f955fed6d2d0c10",
+   "dumped": 1,
+   "out": 11.8,
+   "min": 684
   },
   {
    "t": "0xdbc8a78a0ceeea327fb85fd34c26bbfd39eb4444",
