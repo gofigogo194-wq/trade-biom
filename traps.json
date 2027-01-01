@@ -1,12 +1,48 @@
 {
- "updated": 1798773805,
+ "updated": 1798803909,
  "stats": {
-  "flagged": 32,
-  "dumped": 31,
+  "flagged": 35,
+  "dumped": 33,
   "median": 68,
-  "bnb": 195.8
+  "bnb": 211.7
  },
  "traps": [
+  {
+   "t": "0x3a97ad1053ead008984bec3ceb5a66141c1effff",
+   "at": 1798788247,
+   "post": 71,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "name": "不丹CZ",
+   "gone": 0,
+   "creator": "0x2ca08b89e2b391f8dfbe8fe5b4d6a88f4c4a7a8c"
+  },
+  {
+   "t": "0x4bd5c7c9ee7b1408bb5d64b20e2a2e619191ffff",
+   "at": 1798787516,
+   "post": 69,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "dumped": 1,
+   "out": 7.1,
+   "min": 10,
+   "name": "不丹CZ",
+   "gone": 1,
+   "creator": "0x05e3fb4e9a02e222fa87193882ee84bb08f580aa"
+  },
+  {
+   "t": "0x87e4632f0635a286bedd7b0f5da3ef7f23474444",
+   "at": 1798774812,
+   "post": 68,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "name": "如7️⃣而至",
+   "gone": 0,
+   "creator": "0xdf4bf0ed7b20c1450919591f5f955fed6d2d0c10"
+  },
   {
    "t": "0xdbc8a78a0ceeea327fb85fd34c26bbfd39eb4444",
    "at": 1798770435,
@@ -15,8 +51,11 @@
    "w": 30,
    "bnb": 5.3,
    "name": "如7️⃣而至",
-   "gone": 0,
-   "creator": "0x014023812f4249d75a1748433ca76a416743a2c5"
+   "gone": 1,
+   "creator": "0x014023812f4249d75a1748433ca76a416743a2c5",
+   "dumped": 1,
+   "out": 8,
+   "min": 69
   },
   {
    "t": "0x01299adfeb7a65a9fc0151ad61dfc9b82d6d4444",
