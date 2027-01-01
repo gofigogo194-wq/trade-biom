@@ -1,12 +1,23 @@
 {
- "updated": 1798757349,
+ "updated": 1798773805,
  "stats": {
-  "flagged": 31,
-  "dumped": 30,
-  "median": 53,
-  "bnb": 190.5
+  "flagged": 32,
+  "dumped": 31,
+  "median": 68,
+  "bnb": 195.8
  },
  "traps": [
+  {
+   "t": "0xdbc8a78a0ceeea327fb85fd34c26bbfd39eb4444",
+   "at": 1798770435,
+   "post": 66,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.3,
+   "name": "如7️⃣而至",
+   "gone": 0,
+   "creator": "0x014023812f4249d75a1748433ca76a416743a2c5"
+  },
   {
    "t": "0x01299adfeb7a65a9fc0151ad61dfc9b82d6d4444",
    "at": 1798728315,
@@ -16,7 +27,10 @@
    "bnb": 5.2,
    "name": "币安 2️⃣0️⃣2️⃣7️⃣",
    "gone": 0,
-   "creator": "0x011ec7e79bbc582b44a9ca03b45ea07582e232be"
+   "creator": "0x011ec7e79bbc582b44a9ca03b45ea07582e232be",
+   "dumped": 1,
+   "out": 10.6,
+   "min": 624
   },
   {
    "t": "0x0101b6521e4df7727d090cf93982be36894c4444",
