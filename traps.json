@@ -1,12 +1,51 @@
 {
- "updated": 1798850617,
+ "updated": 1798874195,
  "stats": {
-  "flagged": 37,
-  "dumped": 36,
-  "median": 68,
-  "bnb": 222.3
+  "flagged": 40,
+  "dumped": 39,
+  "median": 69,
+  "bnb": 238.8
  },
  "traps": [
+  {
+   "t": "0xc7f1308096a1116d8e6e4819f29aeda94e4a4444",
+   "at": 1798873187,
+   "post": 83,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.5,
+   "name": "未来可7️⃣",
+   "gone": 0,
+   "creator": "0x0991511b1e39fa9f1a31320f70e13007f405031a"
+  },
+  {
+   "t": "0x2004df5f4ad994b27e9e4ac2fc816b9aea934444",
+   "at": 1798867051,
+   "post": 81,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.5,
+   "dumped": 1,
+   "out": 7.8,
+   "min": 100,
+   "name": "未来可7️⃣",
+   "gone": 1,
+   "creator": "0x5b702c88cab04c949f4599357ae0ecf3bcc8ed00"
+  },
+  {
+   "t": "0x2cc13661283cc90152d6ab03c48d603cd8d34444",
+   "at": 1798866078,
+   "post": 79,
+   "net": "BNB Chain",
+   "w": 30,
+   "bnb": 5.5,
+   "dumped": 1,
+   "out": 7.4,
+   "min": 12,
+   "name": "未来可7️⃣",
+   "gone": 1,
+   "creator": "0x10447f7a1c03c5955caf1c96fa936142bca17062"
+  },
   {
    "t": "0x5c8ec4d5fef9228c53d3a8539fbda299e4b14444",
    "at": 1798821201,
@@ -15,8 +54,11 @@
    "w": 30,
    "bnb": 5.3,
    "name": "BINANCE 2027",
-   "gone": 0,
-   "creator": "0xbbc7f93fc15d865f62eeeb6fe9389487e1c11c32"
+   "gone": 1,
+   "creator": "0xbbc7f93fc15d865f62eeeb6fe9389487e1c11c32",
+   "dumped": 1,
+   "out": 11.2,
+   "min": 744
   },
   {
    "t": "0x00e5de47ca891ae8c32d45f2b098c1e561824444",
